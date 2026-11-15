@@ -1,10 +1,10 @@
-import { createRouter, createWebHistory } from '@ionic/vue-router';
-import HomePage from '../views/HomePage.vue';
+import { createRouter, createWebHistory } from "@ionic/vue-router";
+import HomePage from "../views/HomePage.vue";
 
 const routes = [
   {
-    path: '/',
-    name: 'Home',
+    path: "/",
+    name: "Home",
     component: HomePage,
   },
 ];

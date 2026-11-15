@@ -13,23 +13,23 @@ import "@ionic/vue/css/structure.css";
 import "@ionic/vue/css/typography.css";
 
 /* Optional CSS utils that can be commented out */
-import '@ionic/vue/css/padding.css';
-import '@ionic/vue/css/float-elements.css';
-import '@ionic/vue/css/text-alignment.css';
-import '@ionic/vue/css/text-transformation.css';
-import '@ionic/vue/css/flex-utils.css';
-import '@ionic/vue/css/display.css';
+import "@ionic/vue/css/padding.css";
+import "@ionic/vue/css/float-elements.css";
+import "@ionic/vue/css/text-alignment.css";
+import "@ionic/vue/css/text-transformation.css";
+import "@ionic/vue/css/flex-utils.css";
+import "@ionic/vue/css/display.css";
 
 /* Ionic Dark Mode */
-import '@ionic/vue/css/palettes/dark.always.css';
+import "@ionic/vue/css/palettes/dark.always.css";
 /* @import '@ionic/vue/css/palettes/dark.class.css'; */
 /* import '@ionic/vue/css/palettes/dark.system.css'; */
 
 /* Custom theming styles */
-import './theme/variables.css';
+import "./theme/variables.css";
 
 const app = createApp(App).use(IonicVue).use(router);
 
 router.isReady().then(() => {
-  app.mount('#app');
+  app.mount("#app");
 });
