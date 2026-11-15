@@ -21,12 +21,12 @@ import '@ionic/vue/css/flex-utils.css';
 import '@ionic/vue/css/display.css';
 
 /* Ionic Dark Mode */
-/* @import '@ionic/vue/css/palettes/dark.always.css'; */
+import '@ionic/vue/css/palettes/dark.always.css';
 /* @import '@ionic/vue/css/palettes/dark.class.css'; */
-import '@ionic/vue/css/palettes/dark.system.css';
+/* import '@ionic/vue/css/palettes/dark.system.css'; */
 
 /* Custom theming styles */
-import './theme/general.css';
+import './theme/variables.css';
 
 const app = createApp(App).use(IonicVue).use(router);
 

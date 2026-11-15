@@ -1,0 +1,17 @@
+* {
+  font-family: "Montserrat", sans-serif;
+}
+
+:root, :root.md, :root.ios {
+  --ion-background-color: #0F1219;
+  --ion-background-color-rgb: 15,18,25;
+  --ion-font-family: "Montserrat", sans-serif;
+  --ion-toolbar-background: #15272B;
+}
+
+ion-content {
+  --padding-start: var(--ion-padding, 16px);
+  --padding-end: var(--ion-padding, 16px);
+  --padding-top: var(--ion-padding, 16px);
+  --padding-bottom: var(--ion-padding, 16px);
+}
