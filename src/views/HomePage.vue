@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { useFetchAll } from "@/utils/useFetchAll";
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonItem } from "@ionic/vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonItem, IonListHeader, IonLabel } from "@ionic/vue";
+import { computed, watch } from "vue";
 
 const title = "StepManiaX Goals";
-const { items: songs, isLoading, error, fetchAllPages } = useFetchAll();
 
-fetchAllPages("https://api.smx.573.no/songs");
+// TODO: might need to pull charts instead actually? this doesn't appear to have data for that
+// may need to group them by song after the fact, or maybe see if there's some way to make the API do that for you
+const { items: songs, isLoading: areSongsLoading, error: songsError, fetchAllPages: fetchSongs } = useFetchAll("https://api.smx.573.no/songs");
+const { items: scores, isLoading: areScoresLoading, error: scoresError, fetchAllPages: fetchScores } = useFetchAll("https://api.smx.573.no/scores?q={%22gamer.username%22:%22mooglethyst%22,%22_group_by%22:%22song_chart_id%22}");
+
+const isLoading = computed(() => areSongsLoading.value || areScoresLoading.value);
+const error = computed(() => songsError.value || scoresError.value);
+
+fetchSongs();
+fetchScores();
 </script>
 
 <template>
@@ -17,12 +26,22 @@ fetchAllPages("https://api.smx.573.no/songs");
     </IonHeader>
 
     <IonContent :fullscreen="true">
-      <p v-if="isLoading">Loading... {{ songs.length }}</p>
-      <p v-else-if="error">Error loading songs: {{ error }}</p>
-      <p v-else>Done! Total songs: {{ songs.length }}</p>
+      <p v-if="isLoading">Loading... {{ songs.length }} songs, {{ scores.length }} scores</p>
+      <p v-else-if="error">Error loading: {{ error }}</p>
+      <p v-else>Done! {{ songs.length }} songs, {{ scores.length }} scores</p>
       
       <IonList>
+        <IonListHeader>
+          <IonLabel>Songs</IonLabel>
+        </IonListHeader>
         <IonItem v-for="song in songs">{{ song.title }}</IonItem>
+      </IonList>
+      
+      <IonList>
+        <IonListHeader>
+          <IonLabel>Scores</IonLabel>
+        </IonListHeader>
+        <IonItem v-for="score in scores">{{ score.song.title + " " + score.chart.difficulty_display }}</IonItem>
       </IonList>
     </IonContent>
   </IonPage>

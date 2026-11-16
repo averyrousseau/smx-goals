@@ -1,11 +1,11 @@
 import { ref } from "vue";
 
-export function useFetchAll() {
+export function useFetchAll(baseURL: string) {
   const items = ref<any[]>([]); // TODO: type
   const isLoading = ref(false);
   const error = ref<string | null>(null);
-  
-  const fetchAllPages = async (baseURL: string) => {
+    
+  const fetchPages = async (baseURL: string) => {
     isLoading.value = true;
     error.value = null;
     items.value = [];
@@ -24,8 +24,7 @@ export function useFetchAll() {
         const res = await fetch(nextURL);
       
         if (!res.ok) {
-          error.value = "HTTP error: " + res.status;
-          break;
+          throw new Error("HTTP error: " + res.status);
         }
       
         const data = await res.json();
@@ -47,6 +46,8 @@ export function useFetchAll() {
       isLoading.value = false;
     }
   };
+  
+  const fetchAllPages = () => fetchPages(baseURL);
   
   return { items, isLoading, error, fetchAllPages };
 }
