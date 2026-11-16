@@ -3,9 +3,9 @@ import { IonApp, IonRouterOutlet } from "@ionic/vue";
 </script>
 
 <template>
-  <ion-app>
-    <ion-router-outlet></ion-router-outlet>
-  </ion-app>
+  <IonApp>
+    <IonRouterOutlet></IonRouterOutlet>
+  </IonApp>
 </template>
 
 <style scoped></style>

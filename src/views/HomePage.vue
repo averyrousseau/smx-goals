@@ -1,26 +1,32 @@
 <script setup lang="ts">
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from "@ionic/vue";
+import { useFetchAll } from "@/utils/useFetchAll";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonItem } from "@ionic/vue";
+
 const title = "StepManiaX Goals";
+const { items: songs, isLoading, error, fetchAllPages } = useFetchAll();
+
+fetchAllPages("https://api.smx.573.no/songs");
 </script>
 
 <template>
-  <ion-page>
-    <ion-header :translucent="true">
-      <ion-toolbar>
-        <ion-title>{{ title }}</ion-title>
-      </ion-toolbar>
-    </ion-header>
+  <IonPage>
+    <IonHeader :translucent="true">
+      <IonToolbar>
+        <IonTitle>{{ title }}</IonTitle>
+      </IonToolbar>
+    </IonHeader>
 
-    <ion-content :fullscreen="true">
-      <ion-header collapse="condense">
-        <ion-toolbar>
-          <ion-title size="large">{{ title }}</ion-title>
-        </ion-toolbar>
-      </ion-header>
-
-      Hello World!
-    </ion-content>
-  </ion-page>
+    <IonContent :fullscreen="true">
+      <p v-if="isLoading">Loading... {{ songs.length }}</p>
+      <p v-else-if="error">Error loading songs: {{ error }}</p>
+      <p v-else>Done! Total songs: {{ songs.length }}</p>
+      
+      <IonList>
+        <IonItem v-for="song in songs">{{ song.title }}</IonItem>
+      </IonList>
+    </IonContent>
+  </IonPage>
 </template>
 
-<style scoped></style>
+<style scoped>
+</style>
