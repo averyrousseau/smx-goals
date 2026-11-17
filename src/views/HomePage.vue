@@ -8,18 +8,18 @@ const username = ref("mooglethyst");
 
 const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value}%22,%22_group_by%22:%22song_chart_id%22}`)
 
-// TODO: might need to pull charts instead actually? this doesn't appear to have data for that
-// may need to group them by song after the fact, or maybe see if there's some way to make the API do that for you
 const { items: songs, isLoading: areSongsLoading, error: songsError } = useFetchAll("https://api.smx.573.no/songs");
+const { items: charts, isLoading: areChartsLoading, error: chartsError } = useFetchAll("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}");
 const { items: scores, isLoading: areScoresLoading, error: scoresError } = useFetchAll(scoresEndpoint);
 
-const isLoading = computed(() => areSongsLoading.value || areScoresLoading.value);
-const error = computed(() => songsError.value || scoresError.value);
+const isLoading = computed(() => areSongsLoading.value || areChartsLoading.value || areScoresLoading.value);
+const error = computed(() => songsError.value || chartsError.value || scoresError.value);
 
 watch(isLoading, () => {
   if (!isLoading.value) {
     console.log({
       songs: JSON.parse(JSON.stringify(songs.value)),
+      charts: JSON.parse(JSON.stringify(charts.value)),
       scores: JSON.parse(JSON.stringify(scores.value))
     });
   }
@@ -37,9 +37,10 @@ watch(isLoading, () => {
     <IonContent :fullscreen="true">
       <!-- ion-input doesn't support v-model.lazy -->
       <IonInput label="Username" :value="username" @ionChange="e => username = e.target.value + ''"></IonInput>
-      <p v-if="isLoading">Loading... {{ songs.length }} songs, {{ scores.length }} scores</p>
+      
+      <p v-if="isLoading">Loading... {{ songs.length }} songs, {{ charts.length }} charts, {{ scores.length }} scores</p>
       <p v-else-if="error">Error loading: {{ error }}</p>
-      <p v-else>Done! {{ songs.length }} songs, {{ scores.length }} scores</p>
+      <p v-else>Done! {{ songs.length }} songs, {{ charts.length }} charts, {{ scores.length }} scores</p>
       
       <IonList>
         <IonListHeader>
