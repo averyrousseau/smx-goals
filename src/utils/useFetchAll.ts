@@ -1,17 +1,18 @@
-import { ref } from "vue";
+import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
 
-export function useFetchAll(baseURL: string) {
+export function useFetchAll(baseURL: MaybeRefOrGetter<string>) {
   const items = ref<any[]>([]); // TODO: type
   const isLoading = ref(false);
   const error = ref<string | null>(null);
     
-  const fetchPages = async (baseURL: string) => {
+  const fetchPages = async (baseURL: MaybeRefOrGetter<string>) => {
+    const baseURLValue = toValue(baseURL);
     isLoading.value = true;
     error.value = null;
     items.value = [];
     let skipCount = 0;
-    const baseURLNoOptions = baseURL.split("?")[0];
-    const baseOptions = JSON.parse(new URL(baseURL).searchParams.get("q") || "{}");
+    const baseURLNoOptions = baseURLValue.split("?")[0];
+    const baseOptions = JSON.parse(new URL(baseURLValue).searchParams.get("q") || "{}");
     
     try {
       while (true) {
@@ -46,8 +47,8 @@ export function useFetchAll(baseURL: string) {
       isLoading.value = false;
     }
   };
+    
+  watchEffect(() => fetchPages(baseURL));
   
-  const fetchAllPages = () => fetchPages(baseURL);
-  
-  return { items, isLoading, error, fetchAllPages };
+  return { items, isLoading, error };
 }

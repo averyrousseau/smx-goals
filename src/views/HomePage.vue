@@ -1,20 +1,29 @@
 <script setup lang="ts">
 import { useFetchAll } from "@/utils/useFetchAll";
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonItem, IonListHeader, IonLabel } from "@ionic/vue";
-import { computed, watch } from "vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonItem, IonListHeader, IonLabel, IonInput } from "@ionic/vue";
+import { computed, ref, watch } from "vue";
 
 const title = "StepManiaX Goals";
+const username = ref("mooglethyst");
+
+const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value}%22,%22_group_by%22:%22song_chart_id%22}`)
 
 // TODO: might need to pull charts instead actually? this doesn't appear to have data for that
 // may need to group them by song after the fact, or maybe see if there's some way to make the API do that for you
-const { items: songs, isLoading: areSongsLoading, error: songsError, fetchAllPages: fetchSongs } = useFetchAll("https://api.smx.573.no/songs");
-const { items: scores, isLoading: areScoresLoading, error: scoresError, fetchAllPages: fetchScores } = useFetchAll("https://api.smx.573.no/scores?q={%22gamer.username%22:%22mooglethyst%22,%22_group_by%22:%22song_chart_id%22}");
+const { items: songs, isLoading: areSongsLoading, error: songsError } = useFetchAll("https://api.smx.573.no/songs");
+const { items: scores, isLoading: areScoresLoading, error: scoresError } = useFetchAll(scoresEndpoint);
 
 const isLoading = computed(() => areSongsLoading.value || areScoresLoading.value);
 const error = computed(() => songsError.value || scoresError.value);
 
-fetchSongs();
-fetchScores();
+watch(isLoading, () => {
+  if (!isLoading.value) {
+    console.log({
+      songs: JSON.parse(JSON.stringify(songs.value)),
+      scores: JSON.parse(JSON.stringify(scores.value))
+    });
+  }
+});
 </script>
 
 <template>
@@ -26,6 +35,8 @@ fetchScores();
     </IonHeader>
 
     <IonContent :fullscreen="true">
+      <!-- ion-input doesn't support v-model.lazy -->
+      <IonInput label="Username" :value="username" @ionChange="e => username = e.target.value + ''"></IonInput>
       <p v-if="isLoading">Loading... {{ songs.length }} songs, {{ scores.length }} scores</p>
       <p v-else-if="error">Error loading: {{ error }}</p>
       <p v-else>Done! {{ songs.length }} songs, {{ scores.length }} scores</p>
@@ -34,14 +45,14 @@ fetchScores();
         <IonListHeader>
           <IonLabel>Songs</IonLabel>
         </IonListHeader>
-        <IonItem v-for="song in songs">{{ song.title }}</IonItem>
+        <IonItem v-for="song in songs" :key="song._id">{{ song.title }}</IonItem>
       </IonList>
       
       <IonList>
         <IonListHeader>
           <IonLabel>Scores</IonLabel>
         </IonListHeader>
-        <IonItem v-for="score in scores">{{ score.song.title + " " + score.chart.difficulty_display }}</IonItem>
+        <IonItem v-for="score in scores" :key="score._id">{{ score.song.title + " " + score.chart.difficulty_display }}</IonItem>
       </IonList>
     </IonContent>
   </IonPage>
