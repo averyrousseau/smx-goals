@@ -1,10 +1,11 @@
+import { db } from "@/db";
 import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
 
 // TODO: implement caching
 // take a key as a top level param, and have fetchPages check for and return the cached data if available
 // expose a function that wipes the cache and manually calls fetchPages again
 
-export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>) {
+export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, dbKey: string) {
   const items = ref<T[]>([]);
   const isLoading = ref(false);
   const error = ref<string | null>(null);
@@ -41,6 +42,12 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>) {
         items.value = items.value.concat(data);
         skipCount += 100;
       }
+      
+      await db.apiCache.put({
+        key: dbKey,
+        payload: JSON.parse(JSON.stringify(items.value)),
+        expiresAt: Date.now() // TODO
+      });
     } catch(e) {
       if (e instanceof Error) {
         error.value = e.message;
