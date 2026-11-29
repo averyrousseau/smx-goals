@@ -19,13 +19,13 @@ function useFetchSongs() {
   };
 }
 
+const { songs, areSongsLoading, songsError } = useFetchSongs();
+  
+const isLoading = computed(() => areSongsLoading.value);
+const error = computed(() => songsError.value);
+
 // const { items: charts, isLoading: areChartsLoading, error: chartsError } = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}");
 // const { items: scores, isLoading: areScoresLoading, error: scoresError } = useFetchAll<Score>(scoresEndpoint);
-export default function useAPI() {
-  const { songs, areSongsLoading, songsError } = useFetchSongs();
-  
-  const isLoading = computed(() => areSongsLoading.value);
-  const error = computed(() => songsError.value);
-  
+export default function useAPI() {  
   return { songs, isLoading, error };
 }
