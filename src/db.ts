@@ -7,7 +7,7 @@ interface APICacheEntry {
 }
 
 export const db = new Dexie("SMXGoalsDB") as Dexie & {
-  apiCache: EntityTable<APICacheEntry>
+  apiCache: EntityTable<APICacheEntry, "key">
 };
 
 // all API results go under apiCache table since we don't need to update individual records

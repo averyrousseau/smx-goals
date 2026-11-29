@@ -1,26 +1,37 @@
 import { db } from "@/db";
 import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
 
-// TODO: implement caching
-// take a key as a top level param, and have fetchPages check for and return the cached data if available
-// expose a function that wipes the cache and manually calls fetchPages again
-
-export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>) {
+const DEFAULT_TTL = 8 * 60 * 60 * 1000; // 8 hours
+export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, ttl: number = DEFAULT_TTL) {
   const dbKey = new URL(toValue(baseURL)).pathname.replace("/", "");
   const items = ref<T[]>([]);
   const isLoading = ref(false);
   const error = ref<string | null>(null);
     
   const fetchPages = async (baseURL: MaybeRefOrGetter<string>) => {
-    const baseURLValue = toValue(baseURL);
     isLoading.value = true;
     error.value = null;
     items.value = [];
     let skipCount = 0;
-    const baseURLNoOptions = baseURLValue.split("?")[0];
-    const baseOptions = JSON.parse(new URL(baseURLValue).searchParams.get("q") || "{}");
     
     try {
+      const cached = await db.apiCache.get(dbKey);
+      const now = Date.now();
+      const isCacheExpired = !cached || cached.expiresAt < now;
+      
+      // if fresh cached data is available, return it immediately and bail
+      if (cached && !isCacheExpired) {
+        console.log("Returning cached data for:", dbKey);
+        items.value = cached.payload;
+        return;
+      }
+      
+      console.log("Fetching fresh data for:", dbKey);
+      const baseURLValue = toValue(baseURL);
+      const baseURLNoOptions = baseURLValue.split("?")[0];
+      const baseOptions = JSON.parse(new URL(baseURLValue).searchParams.get("q") || "{}");
+
+      // keep fetching pages until there aren't any left
       while (true) {
         const nextOptions = {
           ...baseOptions,
@@ -41,13 +52,14 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>) {
         }
       
         items.value = items.value.concat(data);
-        skipCount += 100;
+        skipCount += 100; // SMX score browser API only returns a max of 100 items at once
       }
       
+      // update cache with latest data
       await db.apiCache.put({
         key: dbKey,
         payload: JSON.parse(JSON.stringify(items.value)),
-        expiresAt: Date.now() // TODO
+        expiresAt: now + ttl
       });
     } catch(e) {
       if (e instanceof Error) {
@@ -55,13 +67,17 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>) {
       } else {
         error.value = String(e);
       }
+      
+      // fall back to stale data
+      const cached = await db.apiCache.get(dbKey);
+      if (cached) items.value = cached.payload;
     } finally {
       isLoading.value = false;
     }
   };
   
-  const refetch = () => {
-    // TODO: wipe cache first
+  const refetch = async () => {
+    await db.apiCache.delete(dbKey);
     fetchPages(baseURL);
   };
     
