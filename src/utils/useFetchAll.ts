@@ -51,8 +51,13 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>) {
       isLoading.value = false;
     }
   };
+  
+  const refetch = () => {
+    // TODO: wipe cache first
+    fetchPages(baseURL);
+  };
     
   watchEffect(() => fetchPages(baseURL));
   
-  return { items, isLoading, error };
+  return { items, isLoading, error, refetch };
 }

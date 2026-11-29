@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import SongDisplay from "@/components/SongDisplay.vue";
 import useAPI from "@/utils/useAPI";
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel } from "@ionic/vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton } from "@ionic/vue";
 import { watch } from "vue";
 
 const title = "StepManiaX Goals";
 
-const { songs, isLoading, error } = useAPI();
+const {
+  songs, refetchSongs,
+  isLoading, error
+} = useAPI();
+
 watch(isLoading, () => {
   if (!isLoading.value) {
     console.log({
@@ -29,7 +33,10 @@ watch(isLoading, () => {
     <IonContent :fullscreen="true">      
       <p v-if="isLoading">Loading... {{ songs.length }} songs</p>
       <p v-else-if="error">Error loading: {{ error }}</p>
-      <p v-else>Done! {{ songs.length }} songs</p>
+      <p v-else>
+        Done! {{ songs.length }} songs
+        <IonButton @click="refetchSongs">Refresh</IonButton>
+      </p>
       
       <IonList>
         <IonListHeader>

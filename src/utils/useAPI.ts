@@ -10,16 +10,12 @@ import { useFetchAll } from "./useFetchAll";
 const username = ref("mooglethyst"); // TODO: expose function to update this
 // const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value}%22,%22_group_by%22:%22song_chart_id%22}`);
 
-function useFetchSongs() {
-  const { items, isLoading, error } = useFetchAll<Song>("https://api.smx.573.no/songs");
-  return {
-    songs: items,
-    areSongsLoading: isLoading,
-    songsError: error
-  };
-}
-
-const { songs, areSongsLoading, songsError } = useFetchSongs();
+const {
+  items: songs,
+  isLoading: areSongsLoading,
+  error: songsError,
+  refetch: refetchSongs
+} = useFetchAll<Song>("https://api.smx.573.no/songs");
   
 const isLoading = computed(() => areSongsLoading.value);
 const error = computed(() => songsError.value);
@@ -27,5 +23,8 @@ const error = computed(() => songsError.value);
 // const { items: charts, isLoading: areChartsLoading, error: chartsError } = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}");
 // const { items: scores, isLoading: areScoresLoading, error: scoresError } = useFetchAll<Score>(scoresEndpoint);
 export default function useAPI() {  
-  return { songs, isLoading, error };
+  return {
+    songs, refetchSongs,
+    isLoading, error
+  };
 }
