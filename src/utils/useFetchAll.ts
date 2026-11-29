@@ -1,7 +1,11 @@
 import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
 
-export function useFetchAll(baseURL: MaybeRefOrGetter<string>) {
-  const items = ref<any[]>([]); // TODO: type
+// TODO: implement caching
+// take a key as a top level param, and have fetchPages check for and return the cached data if available
+// expose a function that wipes the cache and manually calls fetchPages again
+
+export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>) {
+  const items = ref<T[]>([]);
   const isLoading = ref(false);
   const error = ref<string | null>(null);
     
