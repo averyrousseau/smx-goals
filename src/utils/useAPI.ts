@@ -13,7 +13,7 @@ const {
   isLoading: areSongsLoading,
   error: songsError,
   refetch: refetchSongs
-} = useFetchAll<Song>("https://api.smx.573.no/songs", "songs");
+} = useFetchAll<Song>("https://api.smx.573.no/songs");
   
 const isLoading = computed(() => areSongsLoading.value);
 const error = computed(() => songsError.value);

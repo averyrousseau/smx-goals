@@ -5,7 +5,8 @@ import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
 // take a key as a top level param, and have fetchPages check for and return the cached data if available
 // expose a function that wipes the cache and manually calls fetchPages again
 
-export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, dbKey: string) {
+export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>) {
+  const dbKey = new URL(toValue(baseURL)).pathname.replace("/", "");
   const items = ref<T[]>([]);
   const isLoading = ref(false);
   const error = ref<string | null>(null);
