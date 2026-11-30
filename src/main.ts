@@ -28,7 +28,9 @@ import "@ionic/vue/css/palettes/dark.always.css";
 /* Custom theming styles */
 import "./theme/global.css";
 
-const app = createApp(App).use(IonicVue).use(router);
+const app = createApp(App).use(IonicVue, {
+  focusManagerPriority: ["heading", "content"]
+}).use(router);
 
 router.isReady().then(() => {
   app.mount("#app");
