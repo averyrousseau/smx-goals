@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "@ionic/vue-router";
-import GoalsListPage from "../views/GoalsListPage.vue";
+import GoalsListPage from "@/views/GoalsListPage.vue";
+import AddGoalPage from "@/views/AddGoalPage.vue";
 
 const routes = [
   {
@@ -7,6 +8,11 @@ const routes = [
     name: "Home",
     component: GoalsListPage,
   },
+  {
+    path: "/add-goal",
+    name: "Add Goal",
+    component: AddGoalPage
+  }
 ];
 
 const router = createRouter({
