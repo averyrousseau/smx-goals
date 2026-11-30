@@ -3,7 +3,7 @@ import useAPI from '@/utils/useAPI';
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel } from "@ionic/vue";
 import SongDisplay from '@/components/SongDisplay.vue';
 
-const { songs } = useAPI();
+const { songs, charts } = useAPI();
 </script>
 
 <template>
@@ -16,10 +16,7 @@ const { songs } = useAPI();
 
     <IonContent>      
       <IonList>
-        <IonListHeader>
-          <IonLabel>Songs</IonLabel>
-        </IonListHeader>
-        <SongDisplay v-for="song in songs" :key="song.id" :song />
+        <SongDisplay v-for="song in songs" :key="song.id" :song :charts="charts.filter(c => c.song_id === song.id)" />
       </IonList>
     </IonContent>
   </IonPage>
