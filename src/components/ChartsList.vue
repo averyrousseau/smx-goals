@@ -20,7 +20,8 @@ const sortedCharts = computed(() => [...props.charts].sort((a, b) => SORTED_DIFS
 <style scoped>
 .charts-list {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  column-gap: 12px;
   justify-content: start;
   
   p:nth-child(1 of .dual) {
