@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import useAPI from '@/utils/useAPI';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel } from "@ionic/vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonSearchbar } from "@ionic/vue";
 import SongDisplay from '@/components/SongDisplay.vue';
+import { computed, ref } from 'vue';
 
 const { songs, charts } = useAPI();
+
+const searchTerm = ref("");
+const filteredSongs = computed(() => songs.value.filter(s => s.title.toLowerCase().includes(searchTerm.value.toLowerCase())));
 </script>
 
 <template>
@@ -12,11 +16,14 @@ const { songs, charts } = useAPI();
       <IonToolbar>
         <IonTitle>Add New Goal</IonTitle>
       </IonToolbar>
+      <IonToolbar>
+        <IonSearchbar v-model="searchTerm" :debounce="100"></IonSearchbar>
+      </IonToolbar>
     </IonHeader>
 
-    <IonContent>      
+    <IonContent>
       <IonList>
-        <SongDisplay v-for="song in songs" :key="song.id" :song :charts="charts.filter(c => c.song_id === song.id)" />
+        <SongDisplay v-for="song in filteredSongs" :key="song.id" :song :charts="charts.filter(c => c.song_id === song.id)" />
       </IonList>
     </IonContent>
   </IonPage>
