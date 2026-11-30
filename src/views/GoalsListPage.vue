@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon } from "@ionic/vue";
+import { add } from "ionicons/icons";
 
 const title = "StepManiaX Goals";
 </script>
@@ -11,7 +12,7 @@ const title = "StepManiaX Goals";
         <IonTitle>{{ title }}</IonTitle>
         <IonButtons slot="primary">
           <IonButton router-link="/add-goal" fill="clear">
-            + <!-- TODO: ionicon name="add" -->
+            <IonIcon :icon="add"></IonIcon>
           </IonButton>
         </IonButtons>
       </IonToolbar>
