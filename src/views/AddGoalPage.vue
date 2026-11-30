@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import useAPI from '@/utils/useAPI';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonSearchbar } from "@ionic/vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonSearchbar, IonButtons, IonBackButton } from "@ionic/vue";
 import SongDisplay from '@/components/SongDisplay.vue';
 import { computed, ref } from 'vue';
 
@@ -14,6 +14,9 @@ const filteredSongs = computed(() => songs.value.filter(s => s.title.toLowerCase
   <IonPage>
     <IonHeader>
       <IonToolbar>
+        <IonButtons slot="start">
+          <IonBackButton defaultHref="/"></IonBackButton>
+        </IonButtons>
         <IonTitle>Add New Goal</IonTitle>
       </IonToolbar>
       <IonToolbar>
