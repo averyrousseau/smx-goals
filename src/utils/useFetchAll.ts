@@ -1,7 +1,7 @@
 import { db } from "@/db";
 import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
 
-const DEFAULT_TTL = 8 * 60 * 60 * 1000; // 8 hours
+const DEFAULT_TTL = 12 * 60 * 60 * 1000; // 12 hours
 export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, ttl: number = DEFAULT_TTL) {
   const dbKey = new URL(toValue(baseURL)).pathname.replace("/", "");
   const items = ref<T[]>([]);
