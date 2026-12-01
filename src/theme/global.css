@@ -13,3 +13,7 @@
   --ion-item-background: transparent;
   --ion-toolbar-background: #15272b;
 }
+
+ion-modal {
+  --backdrop-opacity: 0.9;
+}

@@ -1,13 +1,32 @@
 <script setup lang="ts">
 import useAPI from '@/utils/useAPI';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonSearchbar, IonButtons, IonBackButton } from "@ionic/vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonSearchbar, IonButtons, IonBackButton, modalController } from "@ionic/vue";
 import SongDisplay from '@/components/SongDisplay.vue';
 import { computed, ref } from 'vue';
+import AddGoalModal from '@/components/AddGoalModal.vue';
+import type { Song, Chart } from '@/utils/types';
 
 const { songs, charts } = useAPI();
 
 const searchTerm = ref("");
 const filteredSongs = computed(() => songs.value.filter(s => s.title.toLowerCase().includes(searchTerm.value.toLowerCase())));
+
+async function openModal(song: Song, charts: Chart[]) {
+  const modal = await modalController.create({
+    component: AddGoalModal,
+    breakpoints: [0, 0.6, 0.8, 1],
+    initialBreakpoint: 0.6,
+    componentProps: { song, charts }
+  });
+
+  modal.present();
+
+  const { data, role } = await modal.onWillDismiss();
+
+  if (role === 'confirm') {
+    console.log(data);
+  }
+}
 </script>
 
 <template>
@@ -26,7 +45,13 @@ const filteredSongs = computed(() => songs.value.filter(s => s.title.toLowerCase
 
     <IonContent>
       <IonList>
-        <SongDisplay v-for="song in filteredSongs" :key="song.id" :song :charts="charts.filter(c => c.song_id === song.id)" />
+        <SongDisplay
+          v-for="song in filteredSongs"
+          :key="song.id"
+          :song
+          :charts="charts.filter(c => c.song_id === song.id)"
+          @click="() => openModal(song, charts.filter(c => c.song_id === song.id))"
+        />
       </IonList>
     </IonContent>
   </IonPage>
