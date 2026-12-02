@@ -11,21 +11,22 @@ import { watch } from "vue";
  *   - maybe with a fancy/satisfying animation? consider using Vue's Transition component/animation API
  * - ability to create, edit, and reorder folders to organize goals similar to GhostStep
  * - optional: JSON export/import of goals
+ * - optional: ability to add arbitrary notes to goals (with an icon showing a goal has a note on it)
  * - main screen is list of goals by folder
  *   - click to pull up a modal to delete a goal or edit its folder
  *   - long press to toggle reorder handles to drag goals within the same folder
  *   - make a component that takes a score and goal main type, and shows your PB of that type (remember to take failing star grades into account)
  * - in nav:
- *   - plus button to add new goal
- *     - navigates to separate page with searchable list of songs and their charts
- *     - clicking a song pulls up a modal/drawer to pick a chart, goal, and folder (with ability to add a new folder right there)
- *     - maybe just show your PB in all main types at the top, like let the main type in the PB component be optional and it just shows everything
  *   - gear button for options
- *   - refresh button for scores
+ *   - manual refresh button for scores
+ * - new goal page:
+ *   - clicking a song pulls up a modal/drawer to pick a chart, goal, and folder (with ability to add a new folder right there)
+ *   - maybe just show your PB in all main types at the top, like let the main type in the PB component be optional and it just shows everything
  * - in options menu:
- *   - button to refresh songs and charts
+ *   - button to manually refresh songs and charts
  *   - reordering/renaming folders
  *   - SMX username
+ *   - whether to navigate home after adding a goal or remain on new goal page
  */
 
 const { isLoading, error } = useAPI();
