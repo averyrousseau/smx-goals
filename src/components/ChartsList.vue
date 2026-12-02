@@ -2,6 +2,7 @@
 import type { Chart } from '@/utils/types';
 import ChartDisplay from './ChartDisplay.vue';
 import { computed, ref } from 'vue';
+import OptionButton from './OptionButton.vue';
 
 const props = defineProps<{
   charts: Chart[],
@@ -19,11 +20,16 @@ const selectedChart = defineModel({ default: "basic" });
     'charts-list': true,
     'buttons': buttons
   }">
-    <template v-if="buttons">
-      <label v-for="chart in sortedCharts">
-        <input type="radio" :name="`charts-${chart.song_id}`" :value="chart.difficulty_display" v-model="selectedChart" />
+    <template v-if="buttons">      
+      <OptionButton
+        v-for="chart in sortedCharts"
+        :radio-name="`charts-${chart.song_id}`"
+        :radio-value="chart.difficulty_display"
+        v-model="selectedChart"
+        highlight-size="30px"
+      >
         <ChartDisplay :chart />
-      </label>
+      </OptionButton>
     </template>
     <template v-else>
       <ChartDisplay v-for="chart in sortedCharts" :chart />
@@ -41,47 +47,11 @@ const selectedChart = defineModel({ default: "basic" });
 
 .charts-list.buttons {
   justify-content: space-between;
-  
-  p {
-    position: relative;
-  }
 }
 
 .charts-list:not(.buttons) {
-  p:nth-child(1 of .dual) {
+  .option-button:nth-child(1 of .dual) {
     margin-left: 8px;
   }
-}
-
-p {
-  margin-top: 0;
-}
-
-label {
-  display: flex;
-}
-
-input[type="radio"] {
-  appearance: none;
-  margin: 0;
-}
-
-input[type="radio"]:checked + p {
-  font-weight: bold;
-}
-
-input[type="radio"]:checked + p:before {
-  border-radius: 100px;
-  border-style: solid;
-  border-width: 2px;
-  content: "";
-
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  width: 30px;
-  height: 30px;
 }
 </style>
