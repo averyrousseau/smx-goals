@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import useAPI from '@/utils/useAPI';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonSearchbar, IonButtons, IonBackButton, modalController } from "@ionic/vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonSearchbar, IonButtons, IonBackButton, modalController, IonItem, IonNote } from "@ionic/vue";
 import SongDisplay from '@/components/SongDisplay.vue';
 import { computed, ref } from 'vue';
 import AddGoalModal from '@/components/AddGoalModal.vue';
@@ -9,7 +9,13 @@ import type { Song, Chart } from '@/utils/types';
 const { songs, charts } = useAPI();
 
 const searchTerm = ref("");
-const filteredSongs = computed(() => songs.value.filter(s => s.title.toLowerCase().includes(searchTerm.value.toLowerCase())));
+const filteredSongs = computed(() => {
+  if (searchTerm.value === "") {
+    return songs.value.slice(0, 50);
+  } else {
+    return songs.value.filter(s => s.title.toLowerCase().includes(searchTerm.value.toLowerCase()))
+  }
+});
 
 async function openModal(song: Song, charts: Chart[]) {
   const modal = await modalController.create({
@@ -25,6 +31,8 @@ async function openModal(song: Song, charts: Chart[]) {
 
   if (role === 'confirm') {
     console.log(data);
+    
+    // TODO: show a little alert that the goal was added, and navigate back to homepage
   }
 }
 </script>
@@ -52,6 +60,11 @@ async function openModal(song: Song, charts: Chart[]) {
           :charts="charts.filter(c => c.song_id === song.id)"
           @click="() => openModal(song, charts.filter(c => c.song_id === song.id))"
         />
+        <IonItem v-if="searchTerm === ''">
+          <IonLabel>
+            <IonNote>Search to see more songs!</IonNote>
+          </IonLabel>
+        </IonItem>
       </IonList>
     </IonContent>
   </IonPage>
