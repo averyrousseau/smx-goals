@@ -10,7 +10,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <IonItem>
+  <IonItem :button="true">
     <IonThumbnail slot="start">
       <img :src="`https://data.stepmaniax.com/${song.cover_thumb}`" />
     </IonThumbnail>
