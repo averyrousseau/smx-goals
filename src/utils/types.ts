@@ -97,3 +97,27 @@ export interface Score {
   yellow: number,
   _id: number
 }
+
+export type PrimaryGoalType = "score" | "stars" | "cleartype";
+
+interface BaseGoal {
+  primary: PrimaryGoalType,
+  folderID: number
+}
+
+interface ScoreGoal extends BaseGoal {
+  primary: "score",
+  secondary: number
+}
+
+interface StarsGoal extends BaseGoal {
+  primary: "stars",
+  secondary: 1 | 2 | 3 | 4 | 5 | 6
+}
+
+interface ClearGoal extends BaseGoal {
+  primary: "cleartype",
+  secondary: "clear" | "fc" | "pfc" | "apc"
+}
+
+export type GoalType = ScoreGoal | StarsGoal | ClearGoal;
