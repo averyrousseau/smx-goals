@@ -2,18 +2,22 @@
 import type { Song, Chart } from '@/utils/types';
 import { IonButton, IonContent, IonHeader, IonLabel, IonTitle, IonToolbar, modalController } from '@ionic/vue';
 import ChartsList from './ChartsList.vue';
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
+import PersonalBestDisplay from './PersonalBestDisplay.vue';
+import useAPI from '@/utils/useAPI.ts';
 
 const props = defineProps<{
   song: Song,
   charts: Chart[]
 }>();
 
-const selectedChart = ref("basic");
+const { scores } = useAPI();
+const selectedDifficulty = ref("basic");
+const currentPB = computed(() => scores.value.find(s => s.song.id === props.song.id && s.chart.difficulty_display === selectedDifficulty.value));
 
 function submit() {
   modalController.dismiss({
-    selectedChart: selectedChart.value
+    difficulty: selectedDifficulty.value
   }, "confirm");
 }
 </script>
@@ -25,7 +29,12 @@ function submit() {
     </IonToolbar>
   </IonHeader>
   <IonContent class="ion-padding">
-    <ChartsList class="ion-padding" :buttons="true" :charts v-model="selectedChart" />
+    <ChartsList class="ion-padding" :buttons="true" :charts v-model="selectedDifficulty" />
+    
+    <IonLabel>Your Best:</IonLabel>
+    <PersonalBestDisplay :score="currentPB" />
+    
+    <!-- TODO: ion-select to pick a primary goal type, then OptionButtons (and/or a text box for arbitrary score) from there -->
     
     <IonButton expand="block" @click="submit">Add</IonButton>
   </IonContent>
