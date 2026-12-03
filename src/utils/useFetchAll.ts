@@ -78,7 +78,7 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, ttl: number = 
   
   const refetch = async () => {
     await db.apiCache.delete(dbKey);
-    fetchPages(baseURL);
+    return fetchPages(baseURL);
   };
     
   watchEffect(() => fetchPages(baseURL));

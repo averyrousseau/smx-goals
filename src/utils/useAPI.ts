@@ -1,5 +1,5 @@
 import { computed, ref } from "vue";
-import type { Chart, Song } from "./types";
+import type { Chart, Score, Song } from "./types";
 import { useFetchAll } from "./useFetchAll";
 
 // scores contain both song and chart data, but searching across all scores takes WAY too long
@@ -19,17 +19,26 @@ const {
   refetch: refetchCharts
 } = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}");
 
-// const username = ref("mooglethyst"); // TODO: expose function to update this
-// const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value}%22,%22_group_by%22:%22song_chart_id%22}`);
-// const { items: scores, isLoading: areScoresLoading, error: scoresError } = useFetchAll<Score>(scoresEndpoint);
+const username = ref("mooglethyst");
+const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value}%22,%22_group_by%22:%22song_chart_id%22}`);
+const {
+  items: scores,
+  isLoading: areScoresLoading,
+  error: scoresError,
+  refetch: refetchScores
+} = useFetchAll<Score>(scoresEndpoint);
 
-const isLoading = computed(() => areSongsLoading.value || areChartsLoading.value);
-const error = computed(() => songsError.value || chartsError.value);
+const isLoading = computed(() => areSongsLoading.value || areChartsLoading.value || areScoresLoading.value);
+const error = computed(() => songsError.value || chartsError.value || scoresError.value);
+
+const updateUsername = (newUsername: string) => username.value = newUsername;
 
 export default function useAPI() {  
   return {
     songs, refetchSongs,
     charts, refetchCharts,
-    isLoading, error
+    scores, refetchScores,
+    isLoading, error,
+    updateUsername
   };
 }
