@@ -1,20 +1,7 @@
 <script setup lang="ts">
-import useAPI from "@/utils/useAPI";
+import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonToast, toastController } from "@ionic/vue";
-import { add, refresh } from "ionicons/icons";
-
-const { refetchScores, isLoading } = useAPI();
-
-async function refetchScoresAndShowToast() {
-  await refetchScores();
-  const toast = await toastController.create({
-    message: "Scores refreshed",
-    duration: 2000,
-    position: "bottom"
-  });
-  
-  toast.present();
-}
+import { add } from "ionicons/icons";
 </script>
 
 <template>
@@ -23,9 +10,7 @@ async function refetchScoresAndShowToast() {
       <IonToolbar>
         <IonTitle>StepManiaX Goals</IonTitle>
         <IonButtons slot="primary">
-          <IonButton fill="clear" @click="refetchScoresAndShowToast" :disabled="isLoading">
-            <IonIcon :icon="refresh" slot="icon-only" />
-          </IonButton>
+          <RefreshScoresButton />
         </IonButtons>
       </IonToolbar>
     </IonHeader>

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { Song, Chart } from '@/utils/types';
-import { IonButton, IonContent, IonHeader, IonLabel, IonTitle, IonToolbar, modalController } from '@ionic/vue';
+import { IonButton, IonButtons, IonContent, IonHeader, IonLabel, IonTitle, IonToolbar, modalController } from '@ionic/vue';
 import ChartsList from './ChartsList.vue';
 import { ref, computed } from 'vue';
 import PersonalBestDisplay from './PersonalBestDisplay.vue';
 import useAPI from '@/utils/useAPI.ts';
+import RefreshScoresButton from './RefreshScoresButton.vue';
 
 const props = defineProps<{
   song: Song,
@@ -26,6 +27,9 @@ function submit() {
   <IonHeader>
     <IonToolbar>
       <IonTitle>New Goal: {{ song.title }}</IonTitle>
+      <IonButtons slot="primary">
+        <RefreshScoresButton />
+      </IonButtons>
     </IonToolbar>
   </IonHeader>
   <IonContent class="ion-padding">
