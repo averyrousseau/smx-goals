@@ -27,12 +27,13 @@ const selectedChart = defineModel({ default: "basic" });
         :radio-value="chart.difficulty_display"
         v-model="selectedChart"
         highlight-size="30px"
+        class="chart-display"
       >
         <ChartDisplay :chart />
       </OptionButton>
     </template>
     <template v-else>
-      <ChartDisplay v-for="chart in sortedCharts" :chart />
+      <ChartDisplay v-for="chart in sortedCharts" :chart class="chart-display" />
     </template>
   </div>
 </template>
@@ -50,7 +51,7 @@ const selectedChart = defineModel({ default: "basic" });
 }
 
 .charts-list:not(.buttons) {
-  .option-button:nth-child(1 of .dual) {
+  .chart-display:nth-child(1 of .dual) {
     margin-left: 8px;
   }
 }
