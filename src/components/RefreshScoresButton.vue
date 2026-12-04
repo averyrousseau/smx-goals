@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { showToast } from '@/utils/general-utils';
 import useAPI from '@/utils/useAPI';
 import { IonButton, IonIcon, toastController } from '@ionic/vue';
 import { refresh } from "ionicons/icons";
@@ -7,13 +8,7 @@ const { refetchScores, isLoading } = useAPI();
 
 async function refetchScoresAndShowToast() {
   await refetchScores();
-  const toast = await toastController.create({
-    message: "Scores refreshed",
-    duration: 2000,
-    position: "bottom"
-  });
-
-  toast.present();
+  showToast("Scores refreshed");
 }
 </script>
 

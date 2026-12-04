@@ -9,6 +9,7 @@ import RefreshScoresButton from './RefreshScoresButton.vue';
 import OptionButton from './OptionButton.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
+import { showToast } from '@/utils/general-utils.ts';
 
 const props = defineProps<{
   song: Song,
@@ -26,13 +27,7 @@ const selectedClearType = ref<ClearType>("clear");
 
 async function submit() {
   if (selectedPrimaryType.value === "score" && (Number.isNaN(parseInt(selectedScore.value + "")) || selectedScore.value < 0 || selectedScore.value > 100000)) {
-    const toast = await toastController.create({
-      message: "Score must be between 0 and 100000",
-      duration: 2000,
-      position: "bottom"
-    });
-
-    toast.present();
+    showToast("Score must be between 0 and 100000");
     return;
   }
   
