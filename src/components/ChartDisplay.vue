@@ -11,10 +11,6 @@ const props = defineProps<{
 </template>
 
 <style scoped>
-p {
-  font-size: 90%;
-}
-
 .basic {
   color: #61ff00;
 }
