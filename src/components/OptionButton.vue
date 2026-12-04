@@ -57,6 +57,7 @@ input:checked + :slotted(p) {
 
 .fitted-highlight input:checked + :slotted(*) {
   outline-color: v-bind(parsedHighlightColor);
+  outline-offset: 4px;
   outline-style: solid;
   outline-width: 3px;
 }
