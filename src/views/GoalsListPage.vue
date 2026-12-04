@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonToast, toastController } from "@ionic/vue";
-import { add } from "ionicons/icons";
+import { add, settingsOutline } from "ionicons/icons";
 </script>
 
 <template>
@@ -11,6 +11,9 @@ import { add } from "ionicons/icons";
         <IonTitle>StepManiaX Goals</IonTitle>
         <IonButtons slot="primary">
           <RefreshScoresButton />
+          <IonButton router-link="/options">
+            <IonIcon slot="icon-only" :icon="settingsOutline" />
+          </IonButton>
         </IonButtons>
       </IonToolbar>
     </IonHeader>
