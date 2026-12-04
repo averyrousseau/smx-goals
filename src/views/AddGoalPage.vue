@@ -6,7 +6,7 @@ import { computed, ref } from 'vue';
 import AddGoalModal from '@/components/AddGoalModal.vue';
 import type { Song, Chart } from '@/utils/types';
 
-const { songs, charts, isLoading } = useAPI();
+const { songs, charts, areSongsLoading, areChartsLoading } = useAPI();
 
 const searchTerm = ref("");
 const filteredSongs = computed(() => {
@@ -52,7 +52,7 @@ async function openModal(song: Song, charts: Chart[]) {
     </IonHeader>
 
     <IonContent>
-      <IonNote class="ion-padding" v-if="isLoading">Loading... {{ songs.length }} songs, {{ charts.length }} charts</IonNote>
+      <IonNote class="ion-padding" v-if="areSongsLoading || areChartsLoading">Loading... {{ songs.length }} songs, {{ charts.length }} charts</IonNote>
       <IonList>
         <SongDisplay
           v-for="song in filteredSongs"

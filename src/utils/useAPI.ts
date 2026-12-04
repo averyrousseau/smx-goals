@@ -38,6 +38,7 @@ export default function useAPI() {
     songs, refetchSongs,
     charts, refetchCharts,
     scores, refetchScores,
+    areSongsLoading, areChartsLoading, areScoresLoading,
     isLoading, error,
     updateUsername
   };

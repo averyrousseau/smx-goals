@@ -11,7 +11,7 @@ const props = defineProps<{
   goalType?: PrimaryGoalType
 }>();
 
-const { isLoading, scores } = useAPI();
+const { areScoresLoading, scores } = useAPI();
 
 const scoreTimestamp = computed(() => {
   if (!props.score) return "";
@@ -26,7 +26,7 @@ const scoreTimestamp = computed(() => {
 
 <template>
   <IonItem>
-    <IonLabel v-if="isLoading">
+    <IonLabel v-if="areScoresLoading">
       <IonNote>Loading... {{ scores.length }} scores</IonNote>
     </IonLabel>
       
