@@ -25,5 +25,6 @@ const color = computed(() => ({
 <style scoped>
 ion-badge {
   --background: v-bind(color);
+  --color: black;
 }
 </style>
