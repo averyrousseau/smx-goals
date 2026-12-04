@@ -4,9 +4,13 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListH
 import SongDisplay from '@/components/SongDisplay.vue';
 import { computed, ref } from 'vue';
 import AddGoalModal from '@/components/AddGoalModal.vue';
-import type { Song, Chart } from '@/utils/types';
+import type { Song, Chart, Goal } from '@/utils/types';
+import { db } from '@/db';
+import { showToast } from '@/utils/general-utils';
+import { useRouter } from 'vue-router';
 
 const { songs, charts, areSongsLoading, areChartsLoading } = useAPI();
+const router = useRouter();
 
 const searchTerm = ref("");
 const filteredSongs = computed(() => {
@@ -28,12 +32,25 @@ async function openModal(song: Song, charts: Chart[]) {
   modal.present();
 
   const { data, role } = await modal.onWillDismiss();
+  if (role !== "confirm") return;
 
-  if (role === 'confirm') {
-    console.log(data);
-    
-    // TODO: show a little alert that the goal was added, and navigate back to homepage
+  console.log("Modal submitted with data:", data);
+  const selectedChart = charts.find(c => c.difficulty_display === data.difficulty);
+  if (!selectedChart) {
+    console.warn("No valid chart found");
+    return;
   }
+  
+  const newGoal: Goal = {
+    folderID: 0, // TODO
+    chartID: selectedChart.id,
+    primary: data.primaryType,
+    secondary: data.secondaryType
+  };
+  
+  await db.goals.add(newGoal);
+  showToast("Goal added");
+  router.push("/");
 }
 </script>
 

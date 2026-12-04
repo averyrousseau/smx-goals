@@ -5,8 +5,6 @@ import { watch } from "vue";
 
 /**
  * TODO/notes:
- * - goals for score (milestone shortcuts + arbitrary value entry), 1-6 stars, any clear, FC, PFC, and APC
- *   - store as fields for main type (score, stars, clear) and subtype (specific level)
  * - if your PB clears the goal, show it as done and give a button to check it off
  *   - maybe with a fancy/satisfying animation? consider using Vue's Transition component/animation API
  * - optional: JSON export/import of goals

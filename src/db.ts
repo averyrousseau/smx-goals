@@ -1,17 +1,13 @@
 import { Dexie, type EntityTable } from "dexie";
-
-interface APICacheEntry {
-  key: string,
-  payload: any[],
-  expiresAt: number
-}
+import type { APICacheEntry, Goal } from "./utils/types";
 
 export const db = new Dexie("SMXGoalsDB") as Dexie & {
-  apiCache: EntityTable<APICacheEntry, "key">
+  apiCache: EntityTable<APICacheEntry, "key">,
+  goals: EntityTable<Goal & { id: number }, "id">
 };
 
 // all API results go under apiCache table since we don't need to update individual records
-// TODO: add separate table for goals since it doesn't need caching
-db.version(1).stores({
-  apiCache: "key, expiresAt"
+db.version(3).stores({
+  apiCache: "key, expiresAt",
+  goals: "++id, folderID, chartID"
 });

@@ -1,3 +1,9 @@
+export interface APICacheEntry {
+  key: string,
+  payload: any[],
+  expiresAt: number
+}
+
 export interface Song {
   allow_edits: boolean,
   artist: string,
@@ -103,8 +109,9 @@ export type ClearType = "fail" | "clear" | "fc" | "pfc" | "apc";
 export type StarCount = 1 | 2 | 3 | 4 | 5 | 6;
 
 interface BaseGoal {
+  folderID: number,
+  chartID: number,
   primary: PrimaryGoalType,
-  folderID: number
 }
 
 interface ScoreGoal extends BaseGoal {
@@ -122,4 +129,4 @@ interface ClearGoal extends BaseGoal {
   secondary: ClearType
 }
 
-export type GoalType = ScoreGoal | StarsGoal | ClearGoal;
+export type Goal = ScoreGoal | StarsGoal | ClearGoal;
