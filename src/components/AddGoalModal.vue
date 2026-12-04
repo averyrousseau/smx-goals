@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import type { Song, Chart } from '@/utils/types';
-import { IonButton, IonButtons, IonContent, IonHeader, IonLabel, IonTitle, IonToolbar, modalController } from '@ionic/vue';
+import type { Song, Chart, PrimaryGoalType, StarCount, ClearType } from '@/utils/types';
+import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonList, IonSelect, IonSelectOption, IonTitle, IonToolbar, modalController, toastController } from '@ionic/vue';
 import ChartsList from './ChartsList.vue';
 import { ref, computed } from 'vue';
 import PersonalBestDisplay from './PersonalBestDisplay.vue';
 import useAPI from '@/utils/useAPI.ts';
 import RefreshScoresButton from './RefreshScoresButton.vue';
+import OptionButton from './OptionButton.vue';
+import StarDisplay from './StarDisplay.vue';
+import ClearTypeDisplay from './ClearTypeDisplay.vue';
 
 const props = defineProps<{
   song: Song,
@@ -16,9 +19,31 @@ const { scores } = useAPI();
 const selectedDifficulty = ref("basic");
 const currentPB = computed(() => scores.value.find(s => s.song.id === props.song.id && s.chart.difficulty_display === selectedDifficulty.value));
 
-function submit() {
+const selectedPrimaryType = ref<PrimaryGoalType>("stars");
+const selectedStarCount = ref<StarCount>(1);
+const selectedScore = ref(0);
+const selectedClearType = ref<ClearType>("clear");
+
+async function submit() {
+  if (selectedPrimaryType.value === "score" && (Number.isNaN(parseInt(selectedScore.value + "")) || selectedScore.value < 0 || selectedScore.value > 100000)) {
+    const toast = await toastController.create({
+      message: "Score must be between 0 and 100000",
+      duration: 2000,
+      position: "bottom"
+    });
+
+    toast.present();
+    return;
+  }
+  
   modalController.dismiss({
-    difficulty: selectedDifficulty.value
+    difficulty: selectedDifficulty.value,
+    primaryType: selectedPrimaryType.value,
+    secondaryType: {
+      "stars": selectedStarCount.value,
+      "score": parseInt(selectedScore.value + ""),
+      "cleartype": selectedClearType.value
+    }[selectedPrimaryType.value]
   }, "confirm");
 }
 </script>
@@ -33,15 +58,72 @@ function submit() {
     </IonToolbar>
   </IonHeader>
   <IonContent class="ion-padding">
-    <ChartsList class="ion-padding" :buttons="true" :charts v-model="selectedDifficulty" />
+    <ChartsList :buttons="true" :charts v-model="selectedDifficulty" />
     
-    <IonLabel>Your Best: </IonLabel>
-    <PersonalBestDisplay :score="currentPB" />
-    
-    <!-- TODO: ion-select to pick a primary goal type, then OptionButtons (and/or a text box for arbitrary score) from there -->
-    
+    <IonList lines="full">
+      <IonLabel>Your Best: </IonLabel>
+      <PersonalBestDisplay :score="currentPB" />
+      
+      <IonItem>
+        <IonSelect label="Goal Type" interface="popover" v-model="selectedPrimaryType">
+          <IonSelectOption value="stars">Stars</IonSelectOption>
+          <IonSelectOption value="score">Score</IonSelectOption>
+          <IonSelectOption value="cleartype">Clear Type</IonSelectOption>
+        </IonSelect>
+      </IonItem>
+      
+      <IonItem v-if="selectedPrimaryType === 'stars'">
+        <div class="options-wrapper">
+          <OptionButton v-for="n in 6"
+            radio-name="stars"
+            :radio-value="n + ''"
+            v-model="selectedStarCount"
+            highlight-size="55px"
+          >
+            <StarDisplay :star-count="n as StarCount" />
+          </OptionButton>
+        </div>
+      </IonItem>
+      
+      <IonItem v-else-if="selectedPrimaryType === 'score'">
+        <IonInput label="Points" v-model="selectedScore" type="number" min="0" max="100000" />
+      </IonItem>
+      
+      <IonItem v-else-if="selectedPrimaryType === 'cleartype'">
+        <div class="options-wrapper">
+          <OptionButton v-for="type in ['clear', 'fc', 'pfc', 'apc']"
+            radio-name="cleartype"
+            :radio-value="type"
+            v-model="selectedClearType"
+            highlight-size="fitted"
+            highlight-color="white"
+          >
+            <ClearTypeDisplay :clear-type="type" />
+          </OptionButton>
+        </div>
+      </IonItem>
+    </IonList>    
     <IonButton class="ion-margin-top" expand="block" @click="submit">Add</IonButton>
   </IonContent>
 </template>
 
-<style scoped></style>
+<style scoped>
+ion-list {
+  padding-top: 0;  
+}
+
+ion-item {
+  --padding-start: 0;
+}
+
+.charts-list {
+  padding: 4px;
+}
+
+.options-wrapper {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 8px;
+  width: 100%;
+}
+</style>

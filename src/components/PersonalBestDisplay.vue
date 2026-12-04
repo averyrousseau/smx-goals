@@ -25,37 +25,27 @@ const scoreTimestamp = computed(() => {
 </script>
 
 <template>
-  <IonList lines="full">
-    <IonItem>
-      <IonLabel v-if="isLoading">
-        <IonNote>Loading...</IonNote>
+  <IonItem>
+    <IonLabel v-if="isLoading">
+      <IonNote>Loading...</IonNote>
+    </IonLabel>
+      
+    <IonLabel v-else-if="score === undefined">Not played yet</IonLabel>
+      
+    <template v-else>
+      <StarDisplay :score slot="start" />
+      <IonLabel>
+        <h1>
+          {{ score.score.toLocaleString("en-US") }}
+          <ClearTypeDisplay :score />
+        </h1>
+        <p>{{ scoreTimestamp }}</p>
       </IonLabel>
-      
-      <IonLabel v-else-if="score === undefined">Not played yet</IonLabel>
-      
-      <template v-else>
-        <StarDisplay :score slot="start" />
-        <IonLabel>
-          <h1>
-            {{ score.score.toLocaleString("en-US") }}
-            <ClearTypeDisplay :score />
-          </h1>
-          <p>{{ scoreTimestamp }}</p>
-        </IonLabel>
-      </template>
-    </IonItem>
-  </IonList>
+    </template>
+  </IonItem>
 </template>
 
 <style scoped>
-ion-list {
-  padding-top: 0;  
-}
-
-ion-item {
-  --padding-start: 0;
-}
-
 h1 {
   align-items: center;
   display: flex;
