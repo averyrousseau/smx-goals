@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonToast, toastController } from "@ionic/vue";
+import useAPI from "@/utils/useAPI";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonToast, toastController, IonNote } from "@ionic/vue";
 import { add, settingsOutline } from "ionicons/icons";
+
+const { areScoresLoading, scores } = useAPI();
 </script>
 
 <template>
@@ -19,6 +22,7 @@ import { add, settingsOutline } from "ionicons/icons";
     </IonHeader>
 
     <IonContent>
+      <IonNote class="ion-padding" v-if="areScoresLoading">Loading... {{ scores.length }} scores</IonNote>
       <IonList>
         <IonListHeader>
           <IonLabel>Goals</IonLabel>
