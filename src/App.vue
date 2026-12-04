@@ -43,6 +43,7 @@ watch(error, () => {
 
 <style scoped>
 ion-progress-bar {
+  --progress-background: white;
   z-index: 1;
 }
 </style>
