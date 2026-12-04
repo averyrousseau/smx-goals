@@ -99,6 +99,8 @@ export interface Score {
 }
 
 export type PrimaryGoalType = "score" | "stars" | "cleartype";
+export type ClearType = "fail" | "clear" | "fc" | "pfc" | "apc";
+export type StarCount = 1 | 2 | 3 | 4 | 5 | 6;
 
 interface BaseGoal {
   primary: PrimaryGoalType,
@@ -112,12 +114,12 @@ interface ScoreGoal extends BaseGoal {
 
 interface StarsGoal extends BaseGoal {
   primary: "stars",
-  secondary: 1 | 2 | 3 | 4 | 5 | 6
+  secondary: StarCount
 }
 
 interface ClearGoal extends BaseGoal {
   primary: "cleartype",
-  secondary: "clear" | "fc" | "pfc" | "apc"
+  secondary: ClearType
 }
 
 export type GoalType = ScoreGoal | StarsGoal | ClearGoal;

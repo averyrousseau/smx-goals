@@ -35,12 +35,12 @@ function submit() {
   <IonContent class="ion-padding">
     <ChartsList class="ion-padding" :buttons="true" :charts v-model="selectedDifficulty" />
     
-    <IonLabel>Your Best:</IonLabel>
+    <IonLabel>Your Best: </IonLabel>
     <PersonalBestDisplay :score="currentPB" />
     
     <!-- TODO: ion-select to pick a primary goal type, then OptionButtons (and/or a text box for arbitrary score) from there -->
     
-    <IonButton expand="block" @click="submit">Add</IonButton>
+    <IonButton class="ion-margin-top" expand="block" @click="submit">Add</IonButton>
   </IonContent>
 </template>
 
