@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import GoalDisplay from "@/components/GoalDisplay.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
-import { useGoals } from "@/utils/general-utils";
+import { useGoals } from "@/utils/goals";
 import useAPI from "@/utils/useAPI";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonToast, toastController, IonNote } from "@ionic/vue";
 import { add, settingsOutline } from "ionicons/icons";
