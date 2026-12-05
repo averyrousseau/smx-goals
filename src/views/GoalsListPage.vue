@@ -27,6 +27,10 @@ const goals = useGoals();
     <IonContent>
       <IonNote class="ion-padding" v-if="areScoresLoading">Loading... {{ scores.length }} scores</IonNote>
       <IonList>
+        <IonListHeader>
+          <IonLabel>Song</IonLabel>
+          <IonLabel>Goal</IonLabel>
+        </IonListHeader>
         <GoalDisplay v-for="goal in goals" :goal />
       </IonList>
       <IonFab slot="fixed" vertical="bottom" horizontal="end">
@@ -39,4 +43,12 @@ const goals = useGoals();
 </template>
 
 <style scoped>
+ion-list-header {
+  min-height: 30px;
+}
+
+ion-list-header ion-label:last-child {
+  padding-right: 16px;
+  text-align: right;
+}
 </style>
