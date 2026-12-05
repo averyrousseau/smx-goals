@@ -43,6 +43,10 @@ const goals = useGoals();
 </template>
 
 <style scoped>
+ion-content {
+  --padding-bottom: 70px; /* make room for FAB */
+}
+
 ion-list-header {
   min-height: 30px;
 }
