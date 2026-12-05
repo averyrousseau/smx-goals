@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import GoalDisplay from "@/components/GoalDisplay.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
+import { useGoals } from "@/utils/general-utils";
 import useAPI from "@/utils/useAPI";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonToast, toastController, IonNote } from "@ionic/vue";
 import { add, settingsOutline } from "ionicons/icons";
 
 const { areScoresLoading, scores } = useAPI();
+const goals = useGoals();
 </script>
 
 <template>
@@ -24,9 +27,7 @@ const { areScoresLoading, scores } = useAPI();
     <IonContent>
       <IonNote class="ion-padding" v-if="areScoresLoading">Loading... {{ scores.length }} scores</IonNote>
       <IonList>
-        <IonListHeader>
-          <IonLabel>Goals</IonLabel>
-        </IonListHeader>
+        <GoalDisplay v-for="goal in goals" :goal />
       </IonList>
       <IonFab slot="fixed" vertical="bottom" horizontal="end">
         <IonFabButton router-link="/add-goal">
