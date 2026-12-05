@@ -75,7 +75,7 @@ async function submit() {
             v-model="selectedStarCount"
             highlight-size="55px"
           >
-            <StarDisplay :star-count="n as StarCount" />
+            <StarDisplay :stars="n as StarCount" />
           </OptionButton>
         </div>
       </IonItem>

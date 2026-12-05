@@ -6,7 +6,7 @@ import { computed } from 'vue';
 
 const props = defineProps<{
   score?: Score,
-  starCount?: StarCount
+  stars?: StarCount | "apc"
 }>();
 
 // to cleanly resolve image imports when using dynamic URL
@@ -25,8 +25,8 @@ const imgPath = computed(() => {
     } else {
       return getImageUrl(`fail${starCount}`);
     }
-  } else if (props.starCount) {
-    return getImageUrl(`pass${props.starCount}`);
+  } else if (props.stars) {
+    return getImageUrl(props.stars === "apc" ? "apc" : `pass${props.stars}`);
   } else {
     console.warn("No score or starCount provided to StarDisplay");
     return "";

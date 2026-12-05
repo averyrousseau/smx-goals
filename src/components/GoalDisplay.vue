@@ -35,9 +35,10 @@ const score = computed(() => scores.value.find(s => s.chart.id === props.goal.ch
       </p>
     </IonLabel>
     <div slot="end" class="goal-secondary">
-      <StarDisplay v-if="goal.primary === 'stars'" :star-count="goal.secondary" />
+      <StarDisplay v-if="goal.primary === 'stars'" :stars="goal.secondary" />
       <h1 v-else-if="goal.primary === 'score'">{{ goal.secondary.toLocaleString("en-US") }}</h1>
-      <ClearTypeDisplay v-else-if="goal.primary === 'cleartype'" :clear-type="goal.secondary" />
+      <StarDisplay v-else-if="goal.primary === 'cleartype' && goal.secondary === 'apc'" stars="apc" />
+      <ClearTypeDisplay v-else :clear-type="goal.secondary" />
     </div>
   </IonItem>
 </template>
