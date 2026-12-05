@@ -6,20 +6,16 @@ import SongThumbnail from './SongThumbnail.vue';
 import ChartDisplay from './ChartDisplay.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
+import { computed } from 'vue';
 
 const props = defineProps<{
   goal: Goal
 }>();
 
 const { scores, charts, songs } = useAPI();
-const chart = charts.value.find(c => c.id === props.goal.chartID);
-
-if (!chart) {
-  console.warn("Chart not found for goal provided to GoalDisplay:", props.goal);
-}
-
-const song = songs.value.find(s => s.id === chart?.song_id);
-const score = scores.value.find(s => s.chart.id === props.goal.chartID);
+const chart = computed(() => charts.value.find(c => c.id === props.goal.chartID));
+const song = computed(() => songs.value.find(s => s.id === chart.value?.song_id));
+const score = computed(() => scores.value.find(s => s.chart.id === props.goal.chartID));
 </script>
 
 <template>
@@ -27,7 +23,7 @@ const score = scores.value.find(s => s.chart.id === props.goal.chartID);
     <SongThumbnail :song slot="start" />
     <IonLabel>
       <h2>
-        <span>{{ song.title }}</span>
+        <span class="song-title">{{ song.title }}</span>
         <ChartDisplay :chart />
       </h2>
       <p class="best-score">
@@ -52,6 +48,12 @@ h2 {
   display: flex;
   font-weight: bold;
   gap: 8px;
+}
+
+.song-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .best-score {
