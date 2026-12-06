@@ -35,7 +35,7 @@ async function submit() {
     difficulty: selectedDifficulty.value,
     primaryType: selectedPrimaryType.value,
     secondaryType: {
-      "stars": selectedStarCount.value,
+      "stars": parseInt(selectedStarCount.value + ""),
       "score": parseInt(selectedScore.value + ""),
       "cleartype": selectedClearType.value
     }[selectedPrimaryType.value]
@@ -69,11 +69,11 @@ async function submit() {
       
       <IonItem v-if="selectedPrimaryType === 'stars'">
         <div class="options-wrapper">
-          <OptionButton v-for="n in 6"
+          <OptionButton v-for="n in 7"
             radio-name="stars"
             :radio-value="n + ''"
             v-model="selectedStarCount"
-            highlight-size="55px"
+            highlight-size="45px"
           >
             <StarDisplay :stars="n as StarCount" />
           </OptionButton>
@@ -120,5 +120,9 @@ ion-item {
   justify-content: space-between;
   padding: 12px 8px;
   width: 100%;
+  
+  ion-thumbnail {
+    --size: 35px;
+  }
 }
 </style>
