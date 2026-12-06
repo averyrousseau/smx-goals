@@ -31,10 +31,6 @@ async function showActionSheet() {
         data: { action: "delete" }
       },
       {
-        text: "Change folder",
-        data: { action: "change-folder" }
-      },
-      {
         text: "Cancel",
         role: "cancel",
         data: { action: "cancel" }
@@ -45,7 +41,7 @@ async function showActionSheet() {
   actionSheet.present();
   const { data } = await actionSheet.onDidDismiss();
   
-  if (data.action === "delete") {
+  if (data?.action === "delete") {
     deleteGoal(props.goal.id);
   }
 }
