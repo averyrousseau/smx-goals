@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Song, Chart, PrimaryGoalType, StarCount, ClearType } from '@/utils/types';
-import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonList, IonSelect, IonSelectOption, IonTitle, IonToolbar, modalController, toastController } from '@ionic/vue';
+import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonList, IonSelect, IonSelectOption, IonTitle, IonToolbar, modalController, IonIcon } from '@ionic/vue';
 import ChartsList from './ChartsList.vue';
 import { ref, computed } from 'vue';
 import PersonalBestDisplay from './PersonalBestDisplay.vue';
@@ -10,7 +10,8 @@ import OptionButton from './OptionButton.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
 import { showToast } from '@/utils/general-utils.ts';
-import { useFolders } from '@/utils/goals.ts';
+import { addNewFolder, useFolders } from '@/utils/goals.ts';
+import { add, close } from "ionicons/icons";
 
 const props = defineProps<{
   song: Song,
@@ -28,11 +29,24 @@ const selectedClearType = ref<ClearType>("clear");
   
 const folders = useFolders();
 const selectedFolder = ref(-1);
+const selectedFolderName = ref("");
+const newFolderMode = ref(false);
 
 async function submit() {
   if (selectedPrimaryType.value === "score" && (Number.isNaN(parseInt(selectedScore.value + "")) || selectedScore.value < 0 || selectedScore.value > 100000)) {
     showToast("Score must be between 0 and 100000");
     return;
+  }
+  
+  if (newFolderMode.value && selectedFolderName.value === ""){
+    showToast("Folder name can't be blank");
+    return;
+  }
+  
+  let folderID = selectedFolder.value;
+  if (newFolderMode.value) {
+    const newFolderID = await addNewFolder(selectedFolderName.value);
+    folderID = newFolderID;
   }
   
   modalController.dismiss({
@@ -43,7 +57,7 @@ async function submit() {
       "score": parseInt(selectedScore.value + ""),
       "cleartype": selectedClearType.value
     }[selectedPrimaryType.value],
-    folderID: selectedFolder.value
+    folderID
   }, "confirm");
 }
 </script>
@@ -104,10 +118,21 @@ async function submit() {
       </IonItem>
       
       <IonItem>
-        <IonSelect v-model="selectedFolder" label="Folder">
-          <IonSelectOption :value="-1">(None)</IonSelectOption>
-          <IonSelectOption v-for="folder in folders" :value="folder.id">{{ folder.name }}</IonSelectOption>
-        </IonSelect>
+        <template v-if="!newFolderMode">
+          <IonSelect v-model="selectedFolder" label="Folder">
+            <IonSelectOption :value="-1">(None)</IonSelectOption>
+            <IonSelectOption v-for="folder in folders" :value="folder.id">{{ folder.name }}</IonSelectOption>
+          </IonSelect>
+          <IonButton slot="end" @click="newFolderMode = true">
+            <IonIcon :icon="add" slot="icon-only" />
+          </IonButton>
+        </template>
+        <template v-else>
+          <IonInput v-model="selectedFolderName" label="Folder name"/>
+          <IonButton slot="end" @click="newFolderMode = false">
+            <IonIcon :icon="close" slot="icon-only" />
+          </IonButton>
+        </template>
       </IonItem>
     </IonList>    
     <IonButton class="ion-margin-top" expand="block" @click="submit">Add</IonButton>

@@ -15,3 +15,8 @@ export function useFolders() {
     from(liveQuery(() => db.folders.toArray()))
   );
 }
+
+export async function addNewFolder(name: string) {
+  const id = await db.folders.add({ name });
+  return id;
+}
