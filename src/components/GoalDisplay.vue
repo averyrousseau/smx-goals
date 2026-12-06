@@ -80,5 +80,9 @@ h2 {
   ion-badge {
     font-size: 115%;
   }
+  
+  h1 {
+    font-size: 1.5rem;
+  }
 }
 </style>
