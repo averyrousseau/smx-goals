@@ -130,3 +130,10 @@ interface ClearGoal extends BaseGoal {
 }
 
 export type Goal = ScoreGoal | StarsGoal | ClearGoal;
+
+export interface OptionsList {
+  key: string;
+  options: {
+    [key: string]: any
+  }
+}

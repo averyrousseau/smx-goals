@@ -1,5 +1,19 @@
 <script setup lang="ts">
-import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent } from '@ionic/vue';
+import { showToast } from '@/utils/general-utils';
+import useAPI from '@/utils/useAPI';
+import { useOption } from '@/utils/useOption';
+import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonNote } from '@ionic/vue';
+import { watch } from 'vue';
+
+const username = useOption("username");
+
+const { refetchScores, areScoresLoading } = useAPI();
+watch(username, (_, oldUsername) => {
+  if (oldUsername !== "") {
+    showToast("Username updated; refreshing scores...");
+    refetchScores();
+  }
+});
 </script>
 
 <template>
@@ -14,7 +28,11 @@ import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, Io
     </IonHeader>
 
     <IonContent>
-      
+      <IonList>
+        <IonItem>
+          <IonInput :disabled="areScoresLoading" label="SMX username" :value="username" @ionChange="e => username = e.target.value" />
+        </IonItem>
+      </IonList>
     </IonContent>
   </IonPage>
 </template>

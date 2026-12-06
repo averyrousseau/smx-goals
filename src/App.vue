@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { IonApp, IonProgressBar, IonRouterOutlet } from "@ionic/vue";
 import useAPI from "./utils/useAPI";
-import { watch } from "vue";
+import { onMounted, watch } from "vue";
+import { db } from "./db";
 
 /**
  * TODO/notes:
@@ -10,7 +11,7 @@ import { watch } from "vue";
  * - optional: JSON export/import of goals
  * - optional: ability to add arbitrary notes to goals (with an icon showing a goal has a note on it)
  * - optional: ability to reorder folders and goals within them
- * - when app is first started, if no username is stored then show a dialog to enter it; otherwise load what was entered before
+ * - when app is first started, if no username is stored then show a toast or something to go to the options and set it
  * - main screen is list of goals by folder
  *   - click to pull up a modal to delete a goal or edit its folder
  *   - let PersonalBestDisplay take an optional primary goal type, and if defined only show that part
@@ -29,6 +30,16 @@ import { watch } from "vue";
 const { isLoading, error } = useAPI();
 watch(error, () => {
   console.error(error);
+});
+
+onMounted(async () => {
+  const initialOptions = await db.options.get("main");
+  if (!initialOptions) {
+    await db.options.put({
+      key: "main",
+      options: {}
+    });
+  }
 });
 </script>
 
