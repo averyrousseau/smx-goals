@@ -8,8 +8,11 @@ import { watch } from 'vue';
 const username = useOption("username");
 
 const { refetchScores, areScoresLoading } = useAPI();
-watch(username, (_, oldUsername) => {
-  if (oldUsername !== "") {
+watch(username, (newUsername, oldUsername) => { 
+  if (newUsername === "") {
+    showToast("Username cannot be blank");
+    username.value = oldUsername;
+  } else if (oldUsername !== undefined && oldUsername !== "") {
     showToast("Username updated; refreshing scores...");
     refetchScores();
   }

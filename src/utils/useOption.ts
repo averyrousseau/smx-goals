@@ -14,14 +14,14 @@ function useOptions(): Ref<{ [key: string]: any }> {
   )
 }
 
-function updateOption(key: string, value: string) {
+function updateOption(key: string, value: any) {
   db.options.update("main", { [`options.${key}`]: value })
 }
 
 export function useOption(key: string) {
   const options = useOptions();
   return computed({
-    get: () => options.value?.[key] ?? "",
+    get: () => options.value?.[key] ?? undefined,
     set: (val) => updateOption(key, val)
   });
 }

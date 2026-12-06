@@ -21,7 +21,7 @@ const {
 } = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}");
 
 const username = useOption("username");
-const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value}%22,%22_group_by%22:%22song_chart_id%22}`);
+const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value ?? ""}%22,%22_group_by%22:%22song_chart_id%22}`);
 const {
   items: scores,
   isLoading: areScoresLoading,
