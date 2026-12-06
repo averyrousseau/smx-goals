@@ -13,9 +13,11 @@ const props = defineProps<{
 }>();
 
 const { scores, charts, songs } = useAPI();
+const score = computed(() => scores.value.find(s => s.chart.id === props.goal.chartID));
+
+// scores contain chart and song data, but we won't have that if the chart hasn't been played yet
 const chart = computed(() => charts.value.find(c => c.id === props.goal.chartID));
 const song = computed(() => songs.value.find(s => s.id === chart.value?.song_id));
-const score = computed(() => scores.value.find(s => s.chart.id === props.goal.chartID));
 </script>
 
 <template>
@@ -83,6 +85,7 @@ h2 {
   
   h1 {
     font-size: 1.5rem;
+    margin: 0;
   }
 }
 </style>
