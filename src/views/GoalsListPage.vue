@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import GoalDisplay from "@/components/GoalDisplay.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
-import { useGoals } from "@/utils/goals";
+import { useFolders, useGoals } from "@/utils/goals";
 import useAPI from "@/utils/useAPI";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonToast, toastController, IonNote } from "@ionic/vue";
 import { add, settingsOutline } from "ionicons/icons";
 
 const { areScoresLoading, scores } = useAPI();
 const goals = useGoals();
+const folders = useFolders();
+
+function getGoalsInFolder(folderID: number) {
+  return goals.value?.filter(g => g.folderID === folderID);
+}
 </script>
 
 <template>
@@ -27,11 +32,20 @@ const goals = useGoals();
     <IonContent>
       <IonNote class="ion-padding" v-if="areScoresLoading">Loading... {{ scores.length }} scores</IonNote>
       <IonList>
-        <IonListHeader>
+        <IonListHeader class="main-header">
           <IonLabel>Song</IonLabel>
           <IonLabel>Goal</IonLabel>
         </IonListHeader>
-        <GoalDisplay v-for="goal in goals" :goal />
+        <template v-for="folder in folders">
+          <IonListHeader>
+            <IonLabel>{{ folder.name }}</IonLabel>
+          </IonListHeader>
+          <GoalDisplay v-for="goal in getGoalsInFolder(folder.id)" :goal />
+        </template>
+        <IonListHeader>
+          <IonLabel>(Ungrouped)</IonLabel>
+        </IonListHeader>
+        <GoalDisplay v-for="goal in getGoalsInFolder(-1)" :goal />
       </IonList>
       <IonFab slot="fixed" vertical="bottom" horizontal="end">
         <IonFabButton router-link="/add-goal">
@@ -47,11 +61,11 @@ ion-content {
   --padding-bottom: 70px; /* make room for FAB */
 }
 
-ion-list-header {
+.main-header {
   min-height: 30px;
 }
 
-ion-list-header ion-label:last-child {
+.main-header ion-label:last-child {
   padding-right: 16px;
   text-align: right;
 }

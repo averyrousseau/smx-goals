@@ -42,7 +42,7 @@ async function openModal(song: Song, charts: Chart[]) {
   }
   
   const newGoal: Goal = {
-    folderID: 0, // TODO
+    folderID: data.folderID,
     chartID: selectedChart.id,
     primary: data.primaryType,
     secondary: data.secondaryType

@@ -38,7 +38,7 @@ async function submit() {
     return;
   }
   
-  if (newFolderMode.value && selectedFolderName.value === ""){
+  if (newFolderMode.value && selectedFolderName.value === "") {
     showToast("Folder name can't be blank");
     return;
   }
