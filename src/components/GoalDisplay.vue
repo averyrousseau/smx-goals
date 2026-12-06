@@ -29,9 +29,11 @@ const score = computed(() => scores.value.find(s => s.chart.id === props.goal.ch
       <p class="best-score">
         Best:
         <template v-if="score === undefined">Not played yet</template>
-        <StarDisplay v-else-if="goal.primary === 'stars'" :score />
-        <template v-else-if="goal.primary === 'score'">{{ score.score.toLocaleString("en-US") }}</template>
-        <ClearTypeDisplay v-else-if="goal.primary === 'cleartype'" :score />
+        <template v-else>
+          {{ score.score.toLocaleString("en-US") }}
+          <StarDisplay v-if="goal.primary === 'stars'" :score />
+          <ClearTypeDisplay v-else-if="goal.primary === 'cleartype'" :score />
+        </template>
       </p>
     </IonLabel>
     <div slot="end" class="goal-secondary">
