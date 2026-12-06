@@ -3,7 +3,7 @@ import GoalDisplay from "@/components/GoalDisplay.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
 import { useFolders, useGoals } from "@/utils/goals";
 import useAPI from "@/utils/useAPI";
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonToast, toastController, IonNote } from "@ionic/vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonNote } from "@ionic/vue";
 import { add, settingsOutline } from "ionicons/icons";
 
 const { areScoresLoading, scores } = useAPI();

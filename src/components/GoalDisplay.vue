@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { Goal } from '@/utils/types';
 import useAPI from '@/utils/useAPI';
-import { IonItem, IonLabel } from '@ionic/vue';
+import { actionSheetController, IonItem, IonLabel } from '@ionic/vue';
 import SongThumbnail from './SongThumbnail.vue';
 import ChartDisplay from './ChartDisplay.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
 import { computed } from 'vue';
+import { deleteGoal } from '@/utils/goals.ts';
 
 const props = defineProps<{
   goal: Goal
@@ -18,10 +19,40 @@ const score = computed(() => scores.value.find(s => s.chart.id === props.goal.ch
 // scores contain chart and song data, but we won't have that if the chart hasn't been played yet
 const chart = computed(() => charts.value.find(c => c.id === props.goal.chartID));
 const song = computed(() => songs.value.find(s => s.id === chart.value?.song_id));
+
+async function showActionSheet() {
+  const diffDisplay = chart.value?.difficulty_display;
+  const actionSheet = await actionSheetController.create({
+    header: `Goal: ${song.value?.title} ${diffDisplay?.charAt(0).toUpperCase()}${diffDisplay?.slice(1)} ${chart.value?.difficulty}`,
+    buttons: [
+      {
+        text: "Delete",
+        role: "destructive",
+        data: { action: "delete" }
+      },
+      {
+        text: "Change folder",
+        data: { action: "change-folder" }
+      },
+      {
+        text: "Cancel",
+        role: "cancel",
+        data: { action: "cancel" }
+      }
+    ]
+  });
+  
+  actionSheet.present();
+  const { data } = await actionSheet.onDidDismiss();
+  
+  if (data.action === "delete") {
+    deleteGoal(props.goal.id);
+  }
+}
 </script>
 
 <template>
-  <IonItem v-if="chart && song" :button="true">
+  <IonItem v-if="chart && song" :button="true" @click="showActionSheet">
     <SongThumbnail :song slot="start" />
     <IonLabel>
       <h2>

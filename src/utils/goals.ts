@@ -10,6 +10,10 @@ export function useGoals() {
   );
 }
 
+export function deleteGoal(goalID: number) {
+  db.goals.delete(goalID);
+}
+
 export function useFolders() {
   return useObservable<Folder[]>(
     from(liveQuery(() => db.folders.toArray()))
