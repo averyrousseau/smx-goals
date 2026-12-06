@@ -128,7 +128,7 @@ async function submit() {
           </IonButton>
         </template>
         <template v-else>
-          <IonInput v-model="selectedFolderName" label="Folder name"/>
+          <IonInput v-model="selectedFolderName" label="New folder name"/>
           <IonButton slot="end" @click="newFolderMode = false">
             <IonIcon :icon="close" slot="icon-only" />
           </IonButton>
