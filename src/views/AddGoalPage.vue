@@ -24,8 +24,8 @@ const filteredSongs = computed(() => {
 async function openModal(song: Song, charts: Chart[]) {
   const modal = await modalController.create({
     component: AddGoalModal,
-    breakpoints: [0, 0.6, 0.8, 1],
-    initialBreakpoint: 0.6,
+    breakpoints: [0, 0.8, 1],
+    initialBreakpoint: 0.8,
     componentProps: { song, charts }
   });
 
