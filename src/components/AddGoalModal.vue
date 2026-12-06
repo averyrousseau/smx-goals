@@ -10,6 +10,7 @@ import OptionButton from './OptionButton.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
 import { showToast } from '@/utils/general-utils.ts';
+import { useFolders } from '@/utils/goals.ts';
 
 const props = defineProps<{
   song: Song,
@@ -24,6 +25,9 @@ const selectedPrimaryType = ref<PrimaryGoalType>("stars");
 const selectedStarCount = ref<StarCount>(1);
 const selectedScore = ref(0);
 const selectedClearType = ref<ClearType>("clear");
+  
+const folders = useFolders();
+const selectedFolder = ref(-1);
 
 async function submit() {
   if (selectedPrimaryType.value === "score" && (Number.isNaN(parseInt(selectedScore.value + "")) || selectedScore.value < 0 || selectedScore.value > 100000)) {
@@ -38,7 +42,8 @@ async function submit() {
       "stars": parseInt(selectedStarCount.value + ""),
       "score": parseInt(selectedScore.value + ""),
       "cleartype": selectedClearType.value
-    }[selectedPrimaryType.value]
+    }[selectedPrimaryType.value],
+    folderID: selectedFolder.value
   }, "confirm");
 }
 </script>
@@ -96,6 +101,13 @@ async function submit() {
             <ClearTypeDisplay :clear-type="type" />
           </OptionButton>
         </div>
+      </IonItem>
+      
+      <IonItem>
+        <IonSelect v-model="selectedFolder" label="Folder">
+          <IonSelectOption :value="-1">(None)</IonSelectOption>
+          <IonSelectOption v-for="folder in folders" :value="folder.id">{{ folder.name }}</IonSelectOption>
+        </IonSelect>
       </IonItem>
     </IonList>    
     <IonButton class="ion-margin-top" expand="block" @click="submit">Add</IonButton>
