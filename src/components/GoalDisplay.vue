@@ -79,7 +79,7 @@ function markCompleted() {
       <h1 v-else-if="goal.primary === 'score'">{{ goal.secondary.toLocaleString("en-US") }}</h1>
       <ClearTypeDisplay v-else :clear-type="goal.secondary" />
     </div>
-    <img v-if="completed" src="@/assets/check.png" />
+    <img class="completed-check" v-if="completed" src="@/assets/check.png" />
   </IonItem>
 </template>
 
@@ -131,6 +131,7 @@ h2 {
 }
 
 .completed {
+  overflow: visible;
   position: relative;
   
   ion-thumbnail, ion-label, .goal-secondary {
@@ -141,13 +142,14 @@ h2 {
     text-decoration: line-through;
   }
   
-  img {
+  .completed-check {
+    transform-origin: center;
     z-index: 1;
     
     position: absolute;
     right: 16px;
     top: 50%;
-    transform: translate(0, -50%);
+    transform: translateY(-50%);
     
     height: 80%;
   }
