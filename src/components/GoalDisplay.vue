@@ -48,11 +48,18 @@ async function showActionSheet() {
     deleteGoal(props.goal.id);
   }
 }
+
+function markCompleted() {
+  deleteGoal(props.goal.id);
+}
 </script>
 
 <template>
-  <IonItem v-if="chart && song" :button="true" @click="showActionSheet" :class="{ completed }">
-    <SongThumbnail :song slot="start" />
+  <IonItem v-if="chart && song" :button="true" @click="() => completed ? markCompleted() : showActionSheet()" :class="{ completed }">
+    <div slot="start" class="song-thumb">
+      <SongThumbnail :song slot="start" />
+      <img v-if="completed" src="@/assets/check.png" />
+    </div>
     <IonLabel>
       <h2>
         <span class="song-title">{{ song.title }}</span>
@@ -104,7 +111,7 @@ h2 {
   }
 }
 
-.goal-secondary {
+.goal-secondary {  
   ion-thumbnail {
     --size: 55px;
   }
@@ -120,6 +127,28 @@ h2 {
 }
 
 .completed {
-  opacity: 0.6;
+  ion-thumbnail, ion-label, .goal-secondary {
+    opacity: 0.7;
+  }
+  
+  .song-thumb {
+    position: relative;
+  }
+  
+  .song-title, .song-title + p {
+    text-decoration: line-through;
+  }
+  
+  img {
+    z-index: 1;
+    
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    
+    width: 40px;
+    height: 40px;
+  }
 }
 </style>

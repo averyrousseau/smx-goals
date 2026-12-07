@@ -12,15 +12,15 @@ import { useOption } from "./utils/useOption";
  * - optional: JSON export/import of goals
  * - optional: ability to add arbitrary notes to goals (with an icon showing a goal has a note on it)
  * - optional: ability to reorder folders and goals within them
- * - optional: ability to edit goals without having to delete and recreate them
  * - only fetch API data since previous fetch (for all three types)
  *   - when fetching, get updated_at timestamp from most recent entry (looks like it's always the first one), then use that as param in request URL
  *   - just append any fetched data rather than wiping and refilling the whole array
  *   - (if no entries yet, just skip the param and fetch everything)
  *   - probably can be done in useFetchAll
+ *   - don't forget to completely replace scores when switching usernames
  *   - can probably shorten cache time dramatically once this is implemented
  * - main screen is list of goals by folder
- *   - click a folder name to rename or delete it (with a checkbox, off by default, for whether to also delete goals within the folder)
+ *   - clicking a goal also gives the option to edit it (same/similar modal to adding, see how much you can reuse)
  * - in options menu:
  *   - button to manually refresh songs and charts (only pull latest per above)
  *   - separate button to nuke and refetch all stored data (good for if something old is updated or if the DB gets corrupted or something)
