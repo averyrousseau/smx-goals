@@ -7,7 +7,7 @@ import ChartDisplay from './ChartDisplay.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
 import { computed } from 'vue';
-import { deleteGoal } from '@/utils/goals.ts';
+import { deleteGoal, showAddOrEditGoalModal } from '@/utils/goals.ts';
 import { isGoalMet } from '@/utils/score-parsing.ts';
 
 const props = defineProps<{
@@ -34,6 +34,10 @@ async function showActionSheet() {
         data: { action: "delete" }
       },
       {
+        text: "Edit",
+        data: { action: "edit" }
+      },
+      {
         text: "Cancel",
         role: "cancel",
         data: { action: "cancel" }
@@ -46,6 +50,13 @@ async function showActionSheet() {
   
   if (data?.action === "delete") {
     deleteGoal(props.goal.id);
+  } else if (data?.action === "edit") {
+    if (!song.value) {
+      console.warn("No song found while trying to edit goal");
+      return;
+    }
+    
+    showAddOrEditGoalModal(song.value, charts.value.filter(c => c.song_id === song.value?.id), props.goal);
   }
 }
 

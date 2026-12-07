@@ -1,16 +1,11 @@
 <script setup lang="ts">
 import useAPI from '@/utils/useAPI';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonSearchbar, IonButtons, IonBackButton, modalController, IonItem, IonNote } from "@ionic/vue";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonLabel, IonSearchbar, IonButtons, IonBackButton, IonItem, IonNote } from "@ionic/vue";
 import SongDisplay from '@/components/SongDisplay.vue';
 import { computed, ref } from 'vue';
-import AddGoalModal from '@/components/AddGoalModal.vue';
-import type { Song, Chart, Goal } from '@/utils/types';
-import { db } from '@/db';
-import { showToast } from '@/utils/general-utils';
-import { useRouter } from 'vue-router';
+import { showAddOrEditGoalModal } from '@/utils/goals';
 
 const { songs, charts, areSongsLoading, areChartsLoading } = useAPI();
-const router = useRouter();
 
 const searchTerm = ref("");
 const filteredSongs = computed(() => {
@@ -20,38 +15,6 @@ const filteredSongs = computed(() => {
     return songs.value.filter(s => s.title.toLowerCase().includes(searchTerm.value.toLowerCase()))
   }
 });
-
-async function openModal(song: Song, charts: Chart[]) {
-  const modal = await modalController.create({
-    component: AddGoalModal,
-    breakpoints: [0, 0.8, 1],
-    initialBreakpoint: 0.8,
-    componentProps: { song, charts }
-  });
-
-  modal.present();
-
-  const { data, role } = await modal.onWillDismiss();
-  if (role !== "confirm") return;
-
-  console.log("Modal submitted with data:", data);
-  const selectedChart = charts.find(c => c.difficulty_display === data.difficulty);
-  if (!selectedChart) {
-    console.warn("No valid chart found");
-    return;
-  }
-  
-  const newGoal: Omit<Goal, "id"> = {
-    folderID: data.folderID,
-    chartID: selectedChart.id,
-    primary: data.primaryType,
-    secondary: data.secondaryType
-  };
-  
-  await db.goals.add(newGoal);
-  showToast("Goal added");
-  router.push("/");
-}
 </script>
 
 <template>
@@ -76,7 +39,7 @@ async function openModal(song: Song, charts: Chart[]) {
           :key="song.id"
           :song
           :charts="charts.filter(c => c.song_id === song.id)"
-          @click="() => openModal(song, charts.filter(c => c.song_id === song.id))"
+          @click="() => showAddOrEditGoalModal(song, charts.filter(c => c.song_id === song.id))"
         />
         <IonItem v-if="searchTerm === ''">
           <IonLabel>

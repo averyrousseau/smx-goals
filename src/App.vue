@@ -7,8 +7,6 @@ import { useOption } from "./utils/useOption";
 
 /**
  * TODO/notes:
- * - if your PB clears the goal, show it as done and give a button to check it off
- *   - maybe with a fancy/satisfying animation? consider using Vue's Transition component/animation API
  * - optional: JSON export/import of goals
  * - optional: ability to add arbitrary notes to goals (with an icon showing a goal has a note on it)
  * - optional: ability to reorder folders and goals within them
@@ -20,7 +18,7 @@ import { useOption } from "./utils/useOption";
  *   - don't forget to completely replace scores when switching usernames
  *   - can probably shorten cache time dramatically once this is implemented
  * - main screen is list of goals by folder
- *   - clicking a goal also gives the option to edit it (same/similar modal to adding, see how much you can reuse)
+ *   - also have an option to open a link to your current PB, if that's available from the API
  * - in options menu:
  *   - button to manually refresh songs and charts (only pull latest per above)
  *   - separate button to nuke and refetch all stored data (good for if something old is updated or if the DB gets corrupted or something)

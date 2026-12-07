@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Song, Chart, PrimaryGoalType, StarCount, ClearType } from '@/utils/types';
+import type { Song, Chart, PrimaryGoalType, StarCount, ClearType, Goal } from '@/utils/types';
 import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonList, IonSelect, IonSelectOption, IonTitle, IonToolbar, modalController, IonIcon } from '@ionic/vue';
 import ChartsList from './ChartsList.vue';
 import { ref, computed } from 'vue';
@@ -15,20 +15,23 @@ import { add, close } from "ionicons/icons";
 
 const props = defineProps<{
   song: Song,
-  charts: Chart[]
+  charts: Chart[],
+  existingGoal?: Goal
 }>();
 
 const { scores } = useAPI();
-const selectedDifficulty = ref("basic");
+
+const oldSelectedChart = computed(() => props.existingGoal ? props.charts.find(c => c.id === props.existingGoal?.chartID) : undefined);
+const selectedDifficulty = ref(oldSelectedChart.value?.difficulty_display ?? "basic");
 const currentPB = computed(() => scores.value.find(s => s.song.id === props.song.id && s.chart.difficulty_display === selectedDifficulty.value));
 
-const selectedPrimaryType = ref<PrimaryGoalType>("stars");
-const selectedStarCount = ref<StarCount>(1);
-const selectedScore = ref(0);
-const selectedClearType = ref<ClearType>("clear");
+const selectedPrimaryType = ref<PrimaryGoalType>(props.existingGoal?.primary ?? "stars");
+const selectedStarCount = ref<StarCount>((props.existingGoal && props.existingGoal.primary === "stars" && props.existingGoal.secondary) || 1);
+const selectedScore = ref((props.existingGoal && props.existingGoal.primary === "score" && props.existingGoal.secondary) || 0);
+const selectedClearType = ref<ClearType>((props.existingGoal && props.existingGoal.primary === "cleartype" && props.existingGoal.secondary) || "clear");
   
 const folders = useFolders();
-const selectedFolder = ref(-1);
+const selectedFolder = ref(props.existingGoal?.folderID ?? -1);
 const selectedFolderName = ref("");
 const newFolderMode = ref(false);
 
@@ -65,7 +68,7 @@ async function submit() {
 <template>
   <IonHeader>
     <IonToolbar>
-      <IonTitle>New Goal: {{ song.title }}</IonTitle>
+      <IonTitle>{{ props.existingGoal ? "Edit" : "New" }} Goal: {{ song.title }}</IonTitle>
       <IonButtons slot="primary">
         <RefreshScoresButton />
       </IonButtons>
@@ -135,7 +138,7 @@ async function submit() {
         </template>
       </IonItem>
     </IonList>    
-    <IonButton class="ion-margin-top" expand="block" @click="submit">Add</IonButton>
+    <IonButton class="ion-margin-top" expand="block" @click="submit">{{ props.existingGoal ? "Update" : "Add" }}</IonButton>
   </IonContent>
 </template>
 
