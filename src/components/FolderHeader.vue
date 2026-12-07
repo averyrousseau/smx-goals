@@ -69,7 +69,10 @@ async function showFolderNamePrompt() {
 </script>
 
 <template>
-  <IonListHeader @click="showActionSheet">
+  <IonListHeader v-if="folder.id === -1">
+    <IonLabel>{{ folder.name }}</IonLabel>
+  </IonListHeader>
+  <IonListHeader v-else @click="showActionSheet">
     <IonLabel>
       <IonIcon :icon="folderOutline" />
       {{ folder.name }}

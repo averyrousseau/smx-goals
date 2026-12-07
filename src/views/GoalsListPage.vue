@@ -36,13 +36,9 @@ const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.n
           <IonLabel>Goal</IonLabel>
         </IonListHeader>
         <template v-for="folder in sortedFolders">
-          <FolderHeader :folder />
-          <GoalFolderList :folder-id="folder.id" />
+          <GoalFolderList :folder />
         </template>
-        <IonListHeader>
-          <IonLabel>(Ungrouped)</IonLabel>
-        </IonListHeader>
-        <GoalFolderList :folder-id="-1" />
+        <GoalFolderList :folder="{ id: -1, name: '(Ungrouped)' }" />
       </IonList>
       <IonFab slot="fixed" vertical="bottom" horizontal="end">
         <IonFabButton router-link="/add-goal">

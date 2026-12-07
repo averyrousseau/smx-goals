@@ -1,20 +1,23 @@
 <script setup lang="ts">
 import { useGoals } from '@/utils/goals';
 import GoalDisplay from './GoalDisplay.vue';
+import type { Folder } from '@/utils/types.ts';
+import FolderHeader from './FolderHeader.vue';
+import { computed } from 'vue';
 
 const props = defineProps<{
-  folderId: number
+  folder: Folder
 }>();
 
 const goals = useGoals();
-function getGoalsInFolder(folderID: number) {
-  return goals.value?.filter(g => g.folderID === folderID);
-}
+const goalsInFolder = computed(() => goals.value?.filter(g => g.folderID === props.folder.id));
 </script>
 
 <template>
+  <!-- don't show header if it's ungrouped goals but there aren't any -->
+  <FolderHeader v-if="folder.id !== -1 || (goalsInFolder && goalsInFolder.length > 0)" :folder />
   <TransitionGroup name="list">
-    <GoalDisplay v-for="goal in getGoalsInFolder(props.folderId)" :goal :key="goal.id" />
+    <GoalDisplay v-for="goal in goalsInFolder" :goal :key="goal.id" />
   </TransitionGroup>
 </template>
 
