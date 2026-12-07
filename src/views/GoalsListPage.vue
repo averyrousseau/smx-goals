@@ -4,12 +4,14 @@ import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
 import { useFolders, useGoals } from "@/utils/goals";
 import useAPI from "@/utils/useAPI";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonNote } from "@ionic/vue";
-import { add, settingsOutline } from "ionicons/icons";
+import { add, settingsOutline, folderOutline } from "ionicons/icons";
+import { computed } from "vue";
 
 const { areScoresLoading, scores } = useAPI();
 const goals = useGoals();
 const folders = useFolders();
 
+const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name)));
 function getGoalsInFolder(folderID: number) {
   return goals.value?.filter(g => g.folderID === folderID);
 }
@@ -36,9 +38,12 @@ function getGoalsInFolder(folderID: number) {
           <IonLabel>Song</IonLabel>
           <IonLabel>Goal</IonLabel>
         </IonListHeader>
-        <template v-for="folder in folders">
-          <IonListHeader>
-            <IonLabel>{{ folder.name }}</IonLabel>
+        <template v-for="folder in sortedFolders">
+          <IonListHeader class="folder-header">
+            <IonLabel>
+              <IonIcon :icon="folderOutline" />
+              {{ folder.name }}
+            </IonLabel>
           </IonListHeader>
           <GoalDisplay v-for="goal in getGoalsInFolder(folder.id)" :goal />
         </template>
@@ -68,5 +73,11 @@ ion-content {
 .main-header ion-label:last-child {
   padding-right: 16px;
   text-align: right;
+}
+
+.folder-header ion-label {
+  align-items: center;
+  display: flex;
+  gap: 8px;
 }
 </style>
