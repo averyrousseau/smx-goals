@@ -6,7 +6,7 @@ import { ref, computed } from 'vue';
 import PersonalBestDisplay from './PersonalBestDisplay.vue';
 import useAPI from '@/utils/useAPI.ts';
 import RefreshScoresButton from './RefreshScoresButton.vue';
-import OptionButton from './OptionButton.vue';
+import RadioButton from './RadioButton.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
 import { showToast } from '@/utils/general-utils.ts';
@@ -91,14 +91,14 @@ async function submit() {
       
       <IonItem v-if="selectedPrimaryType === 'stars'">
         <div class="options-wrapper">
-          <OptionButton v-for="n in 7"
+          <RadioButton v-for="n in 7"
             radio-name="stars"
             :radio-value="n + ''"
             v-model="selectedStarCount"
             highlight-size="45px"
           >
             <StarDisplay :stars="n as StarCount" />
-          </OptionButton>
+          </RadioButton>
         </div>
       </IonItem>
       
@@ -108,7 +108,7 @@ async function submit() {
       
       <IonItem v-else-if="selectedPrimaryType === 'cleartype'">
         <div class="options-wrapper">
-          <OptionButton v-for="type in ['clear', 'fc', 'pfc', 'apc']"
+          <RadioButton v-for="type in ['clear', 'fc', 'pfc', 'apc']"
             radio-name="cleartype"
             :radio-value="type"
             v-model="selectedClearType"
@@ -116,7 +116,7 @@ async function submit() {
             highlight-color="white"
           >
             <ClearTypeDisplay :clear-type="type" />
-          </OptionButton>
+          </RadioButton>
         </div>
       </IonItem>
       

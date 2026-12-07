@@ -2,7 +2,7 @@
 import type { Chart } from '@/utils/types';
 import ChartDisplay from './ChartDisplay.vue';
 import { computed, ref } from 'vue';
-import OptionButton from './OptionButton.vue';
+import RadioButton from './RadioButton.vue';
 
 const props = defineProps<{
   charts: Chart[],
@@ -21,7 +21,7 @@ const selectedChart = defineModel({ default: "basic" });
     'buttons': buttons
   }">
     <template v-if="buttons">      
-      <OptionButton
+      <RadioButton
         v-for="chart in sortedCharts"
         :radio-name="`charts-${chart.song_id}`"
         :radio-value="chart.difficulty_display"
@@ -30,7 +30,7 @@ const selectedChart = defineModel({ default: "basic" });
         class="chart-display"
       >
         <ChartDisplay :chart />
-      </OptionButton>
+      </RadioButton>
     </template>
     <template v-else>
       <ChartDisplay v-for="chart in sortedCharts" :chart class="chart-display" />
