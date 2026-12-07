@@ -122,7 +122,7 @@ async function submit() {
       
       <IonItem>
         <template v-if="!newFolderMode">
-          <IonSelect v-model="selectedFolder" label="Folder">
+          <IonSelect v-model="selectedFolder" label="Folder" interface="popover">
             <IonSelectOption :value="-1">(None)</IonSelectOption>
             <IonSelectOption v-for="folder in folders" :value="folder.id">{{ folder.name }}</IonSelectOption>
           </IonSelect>
