@@ -1,4 +1,4 @@
-import type { ClearType, Score, StarCount } from "./types";
+import type { ClearType, Goal, Score, StarCount } from "./types";
 
 export function getClearType(score: Score): ClearType {
   if (score.score === 100000) {
@@ -16,7 +16,9 @@ export function getClearType(score: Score): ClearType {
 
 export function getStarCount(score: Score): StarCount {
   const points = score.score;
-  if (points >= 99725) {
+  if (points === 100000) {
+    return 7;
+  } else if (points >= 99725) {
     return 6;
   } else if (points >= 98000) {
     return 5;
@@ -29,4 +31,19 @@ export function getStarCount(score: Score): StarCount {
   } else {
     return 1;
   }
+}
+
+export function isGoalMet(goal: Goal, score: Score) {
+  if (goal.primary === "stars") {
+    const scoreStars = getStarCount(score);
+    return scoreStars >= goal.secondary;
+  } else if (goal.primary === "score") {
+    return score.score >= goal.secondary;
+  } else if (goal.primary === "cleartype") {
+    const orderedTypes: ClearType[] = ["fail", "clear", "fc", "pfc", "apc"];
+    const scoreClearType = getClearType(score);
+    return orderedTypes.indexOf(scoreClearType) >= orderedTypes.indexOf(goal.secondary);
+  }
+  
+  return false;
 }

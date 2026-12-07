@@ -8,6 +8,7 @@ import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
 import { computed } from 'vue';
 import { deleteGoal } from '@/utils/goals.ts';
+import { isGoalMet } from '@/utils/score-parsing.ts';
 
 const props = defineProps<{
   goal: Goal
@@ -20,10 +21,12 @@ const score = computed(() => scores.value.find(s => s.chart.id === props.goal.ch
 const chart = computed(() => charts.value.find(c => c.id === props.goal.chartID));
 const song = computed(() => songs.value.find(s => s.id === chart.value?.song_id));
 
+const completed = computed(() => score.value && isGoalMet(props.goal, score.value));
+
 async function showActionSheet() {
   const diffDisplay = chart.value?.difficulty_display;
   const actionSheet = await actionSheetController.create({
-    header: `Goal: ${song.value?.title} ${diffDisplay?.charAt(0).toUpperCase()}${diffDisplay?.slice(1)} ${chart.value?.difficulty}`,
+    header: `Goal: ${song.value?.title} | ${diffDisplay?.charAt(0).toUpperCase()}${diffDisplay?.slice(1)} ${chart.value?.difficulty}`,
     buttons: [
       {
         text: "Delete",
@@ -48,7 +51,7 @@ async function showActionSheet() {
 </script>
 
 <template>
-  <IonItem v-if="chart && song" :button="true" @click="showActionSheet">
+  <IonItem v-if="chart && song" :button="true" @click="showActionSheet" :class="{ completed }">
     <SongThumbnail :song slot="start" />
     <IonLabel>
       <h2>
@@ -114,5 +117,9 @@ h2 {
     font-size: 1.5rem;
     margin: 0;
   }
+}
+
+.completed {
+  opacity: 0.6;
 }
 </style>

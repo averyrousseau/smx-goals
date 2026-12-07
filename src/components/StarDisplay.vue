@@ -18,7 +18,7 @@ const imgPath = computed(() => {
   if (props.score) {
     const clearType = getClearType(props.score);
     const starCount = getStarCount(props.score);
-    if (clearType === "apc") {
+    if (starCount === 7) {
       return getImageUrl("apc");
     } else if (clearType !== "fail") {
       return getImageUrl(`pass${starCount}`);
