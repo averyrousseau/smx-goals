@@ -26,6 +26,10 @@ export async function addNewFolder(name: string) {
   return id;
 }
 
+export function updateFolderName(folderID: number, newName: string) {
+  db.folders.update(folderID, { name: newName });
+}
+
 export async function deleteFolderAndMaybeGoals(folderID: number) {
   const alert = await alertController.create({
     header: "Also delete goals in this folder?",

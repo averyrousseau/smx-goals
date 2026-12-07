@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { Folder } from '@/utils/types';
 import { folderOutline } from "ionicons/icons";
-import { IonListHeader, IonLabel, IonIcon, actionSheetController } from '@ionic/vue';
-import { deleteFolderAndMaybeGoals } from '@/utils/goals';
+import { IonListHeader, IonLabel, IonIcon, actionSheetController, alertController } from '@ionic/vue';
+import { deleteFolderAndMaybeGoals, updateFolderName } from '@/utils/goals';
 
 const props = defineProps<{
   folder: Folder
@@ -32,9 +32,39 @@ async function showActionSheet() {
   actionSheet.present();
   const { data } = await actionSheet.onDidDismiss();
   
-  if (data.action === "delete") {
+  if (data?.action === "delete") {
     deleteFolderAndMaybeGoals(props.folder.id);
+  } else if (data?.action === "edit name") {
+    showFolderNamePrompt();
   }
+}
+
+async function showFolderNamePrompt() {
+  const alert = await alertController.create({
+    header: "Enter new folder name",
+    inputs: [
+      {
+        type: "text",
+        value: props.folder.name,
+        name: "name"
+      }
+    ],
+    buttons: [
+      {
+        text: "Cancel",
+        role: "cancel"
+      },
+      {
+        text: "Submit"
+      }
+    ]
+  });
+  
+  alert.present();
+  const { data, role } = await alert.onDidDismiss();
+  if (role === "cancel") return;
+  
+  updateFolderName(props.folder.id, data.values.name);
 }
 </script>
 
