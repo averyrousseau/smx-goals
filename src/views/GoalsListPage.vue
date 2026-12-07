@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FolderHeader from "@/components/FolderHeader.vue";
 import GoalDisplay from "@/components/GoalDisplay.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
 import { useFolders, useGoals } from "@/utils/goals";
@@ -39,12 +40,7 @@ function getGoalsInFolder(folderID: number) {
           <IonLabel>Goal</IonLabel>
         </IonListHeader>
         <template v-for="folder in sortedFolders">
-          <IonListHeader class="folder-header">
-            <IonLabel>
-              <IonIcon :icon="folderOutline" />
-              {{ folder.name }}
-            </IonLabel>
-          </IonListHeader>
+          <FolderHeader :folder />
           <GoalDisplay v-for="goal in getGoalsInFolder(folder.id)" :goal />
         </template>
         <IonListHeader>
@@ -73,11 +69,5 @@ ion-content {
 .main-header ion-label:last-child {
   padding-right: 16px;
   text-align: right;
-}
-
-.folder-header ion-label {
-  align-items: center;
-  display: flex;
-  gap: 8px;
 }
 </style>
