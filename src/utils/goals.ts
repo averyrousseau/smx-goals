@@ -71,6 +71,13 @@ export function updateFolderName(folderID: number, newName: string) {
 }
 
 export async function deleteFolderAndMaybeGoals(folderID: number) {
+  // if there aren't any goals in the folder, skip the prompt for whether to delete them too
+  const goalsInFolder = await db.goals.where({ folderID }).toArray();
+  if (goalsInFolder.length === 0) {
+    db.folders.delete(folderID);
+    return;
+  }
+  
   const alert = await alertController.create({
     header: "Also delete goals in this folder?",
     message: "This cannot be undone.",
