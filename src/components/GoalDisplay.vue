@@ -58,7 +58,6 @@ function markCompleted() {
   <IonItem v-if="chart && song" :button="true" @click="() => completed ? markCompleted() : showActionSheet()" :class="{ completed }">
     <div slot="start" class="song-thumb">
       <SongThumbnail :song slot="start" />
-      <img v-if="completed" src="@/assets/check.png" />
     </div>
     <IonLabel>
       <h2>
@@ -80,6 +79,7 @@ function markCompleted() {
       <h1 v-else-if="goal.primary === 'score'">{{ goal.secondary.toLocaleString("en-US") }}</h1>
       <ClearTypeDisplay v-else :clear-type="goal.secondary" />
     </div>
+    <img v-if="completed" src="@/assets/check.png" />
   </IonItem>
 </template>
 
@@ -111,13 +111,17 @@ h2 {
   }
 }
 
-.goal-secondary {  
+.goal-secondary {
+  align-items: center;
+  display: flex;
+  
   ion-thumbnail {
     --size: 55px;
   }
   
   ion-badge {
     font-size: 115%;
+    margin-right: 4px;
   }
   
   h1 {
@@ -127,12 +131,10 @@ h2 {
 }
 
 .completed {
-  ion-thumbnail, ion-label, .goal-secondary {
-    opacity: 0.7;
-  }
+  position: relative;
   
-  .song-thumb {
-    position: relative;
+  ion-thumbnail, ion-label, .goal-secondary {
+    opacity: 0.6;
   }
   
   .song-title, .song-title + p {
@@ -143,12 +145,11 @@ h2 {
     z-index: 1;
     
     position: absolute;
-    left: 50%;
+    right: 16px;
     top: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(0, -50%);
     
-    width: 40px;
-    height: 40px;
+    height: 80%;
   }
 }
 </style>

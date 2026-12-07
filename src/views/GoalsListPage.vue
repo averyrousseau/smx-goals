@@ -1,21 +1,17 @@
 <script setup lang="ts">
 import FolderHeader from "@/components/FolderHeader.vue";
-import GoalDisplay from "@/components/GoalDisplay.vue";
+import GoalFolderList from "@/components/GoalFolderList.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
-import { useFolders, useGoals } from "@/utils/goals";
+import { useFolders } from "@/utils/goals";
 import useAPI from "@/utils/useAPI";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonNote } from "@ionic/vue";
-import { add, settingsOutline, folderOutline } from "ionicons/icons";
+import { add, settingsOutline } from "ionicons/icons";
 import { computed } from "vue";
 
 const { areScoresLoading, scores } = useAPI();
-const goals = useGoals();
 const folders = useFolders();
 
 const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name)));
-function getGoalsInFolder(folderID: number) {
-  return goals.value?.filter(g => g.folderID === folderID);
-}
 </script>
 
 <template>
@@ -41,12 +37,12 @@ function getGoalsInFolder(folderID: number) {
         </IonListHeader>
         <template v-for="folder in sortedFolders">
           <FolderHeader :folder />
-          <GoalDisplay v-for="goal in getGoalsInFolder(folder.id)" :goal />
+          <GoalFolderList :folder-id="folder.id" />
         </template>
         <IonListHeader>
           <IonLabel>(Ungrouped)</IonLabel>
         </IonListHeader>
-        <GoalDisplay v-for="goal in getGoalsInFolder(-1)" :goal />
+        <GoalFolderList :folder-id="-1" />
       </IonList>
       <IonFab slot="fixed" vertical="bottom" horizontal="end">
         <IonFabButton router-link="/add-goal">
