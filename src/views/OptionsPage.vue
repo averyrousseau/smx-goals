@@ -2,10 +2,11 @@
 import { showToast } from '@/utils/general-utils';
 import useAPI from '@/utils/useAPI';
 import { useOption } from '@/utils/useOption';
-import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonNote } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonSelect, IonSelectOption } from '@ionic/vue';
 import { watch } from 'vue';
 
 const username = useOption("username");
+const goalAnimationIntensity = useOption("goalAnimationIntensity");
 
 const { refetchScores, areScoresLoading } = useAPI();
 watch(username, (newUsername, oldUsername) => { 
@@ -33,7 +34,14 @@ watch(username, (newUsername, oldUsername) => {
     <IonContent>
       <IonList>
         <IonItem>
-          <IonInput :disabled="areScoresLoading" label="SMX username" :value="username" @ionChange="e => username = e.target.value" />
+          <IonInput :disabled="areScoresLoading" label="SMX username" :value="username" @ionChange="e => username = e.target.value + ''" />
+        </IonItem>
+        <IonItem>
+          <IonSelect label="Goal check animiation" v-model="goalAnimationIntensity" interface="popover">
+            <IonSelectOption value="high">Default</IonSelectOption>
+            <IonSelectOption value="med">Low intensity</IonSelectOption>
+            <IonSelectOption value="off">Off</IonSelectOption>
+          </IonSelect>
         </IonItem>
       </IonList>
     </IonContent>

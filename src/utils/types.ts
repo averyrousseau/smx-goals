@@ -137,9 +137,12 @@ export interface Folder {
   name: string
 }
 
+export interface Options {
+  username?: string,
+  goalAnimationIntensity?: "high" | "med" | "off"
+}
+
 export interface OptionsList {
   key: string;
-  options: {
-    [key: string]: any
-  }
+  options: Options
 }

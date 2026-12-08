@@ -4,6 +4,7 @@ import GoalDisplay from './GoalDisplay.vue';
 import type { Folder } from '@/utils/types.ts';
 import FolderHeader from './FolderHeader.vue';
 import { computed } from 'vue';
+import { useOption } from '@/utils/useOption.ts';
 
 const props = defineProps<{
   folder: Folder
@@ -11,12 +12,19 @@ const props = defineProps<{
 
 const goals = useGoals();
 const goalsInFolder = computed(() => goals.value?.filter(g => g.folderID === props.folder.id));
+
+const animationIntensity = useOption("goalAnimationIntensity");
+const listName = computed(() => ({
+  "high": "list",
+  "med": "list-calm",
+  "off": "list-off"
+}[animationIntensity.value || "high"]));
 </script>
 
 <template>
   <!-- don't show header if it's ungrouped goals but there aren't any -->
   <FolderHeader v-if="folder.id !== -1 || (goalsInFolder && goalsInFolder.length > 0)" :folder />
-  <TransitionGroup name="list">
+  <TransitionGroup :name="listName">
     <GoalDisplay v-for="goal in goalsInFolder" :goal :key="goal.id" />
   </TransitionGroup>
 </template>
@@ -40,6 +48,16 @@ const goalsInFolder = computed(() => goals.value?.filter(g => g.folderID === pro
   }
 }
 
+@keyframes dissolve {
+  0% {
+    opacity: 1;
+  }
+  
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes grow {
   0% {
     scale: 1;
@@ -56,6 +74,10 @@ const goalsInFolder = computed(() => goals.value?.filter(g => g.folderID === pro
 
 .completed.list-leave-to {
   animation: vaporize 0.8s ease-out forwards;
+}
+
+.completed.list-calm-leave-to {
+  animation: dissolve 0.6s ease-out forwards;
 }
 
 .completed.list-leave-to :deep(.completed-check) {
