@@ -5,6 +5,7 @@ import type { Folder } from '@/utils/types.ts';
 import FolderHeader from './FolderHeader.vue';
 import { computed } from 'vue';
 import { useOption } from '@/utils/useOption.ts';
+import useAPI from '@/utils/useAPI.ts';
 
 const props = defineProps<{
   folder: Folder
@@ -12,6 +13,14 @@ const props = defineProps<{
 
 const goals = useGoals();
 const goalsInFolder = computed(() => goals.value?.filter(g => g.folderID === props.folder.id));
+
+const chartIDs = computed(() => goalsInFolder.value?.map(g => g.chartID) || []);
+const { useFetchScores } = useAPI();
+const { scores } = useFetchScores(chartIDs);
+
+function getScore(chartID: number) {
+  return scores.value.find(s => s.song_chart_id === chartID);
+}
 
 const animationIntensity = useOption("goalAnimationIntensity");
 const listName = computed(() => ({
@@ -25,7 +34,7 @@ const listName = computed(() => ({
   <!-- don't show header if it's ungrouped goals but there aren't any -->
   <FolderHeader v-if="folder.id !== -1 || (goalsInFolder && goalsInFolder.length > 0)" :folder />
   <TransitionGroup :name="listName">
-    <GoalDisplay v-for="goal in goalsInFolder" :goal :key="goal.id" />
+    <GoalDisplay v-for="goal in goalsInFolder" :goal :score="getScore(goal.chartID)" :key="goal.id" />
   </TransitionGroup>
 </template>
 

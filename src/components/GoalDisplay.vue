@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Goal } from '@/utils/types';
+import type { Goal, Score } from '@/utils/types';
 import useAPI from '@/utils/useAPI';
 import { actionSheetController, IonItem, IonLabel } from '@ionic/vue';
 import SongThumbnail from './SongThumbnail.vue';
@@ -11,17 +11,17 @@ import { deleteGoal, showAddOrEditGoalModal } from '@/utils/goals.ts';
 import { isGoalMet } from '@/utils/score-parsing.ts';
 
 const props = defineProps<{
-  goal: Goal
+  goal: Goal,
+  score?: Score
 }>();
 
-const { scores, charts, songs } = useAPI();
-const score = computed(() => scores.value.find(s => s.chart.id === props.goal.chartID));
+const { charts, songs } = useAPI();
 
 // scores contain chart and song data, but we won't have that if the chart hasn't been played yet
 const chart = computed(() => charts.value.find(c => c.id === props.goal.chartID));
 const song = computed(() => songs.value.find(s => s.id === chart.value?.song_id));
 
-const completed = computed(() => score.value && isGoalMet(props.goal, score.value));
+const completed = computed(() => props.score && isGoalMet(props.goal, props.score));
 
 async function showActionSheet() {
   const diffDisplay = chart.value?.difficulty_display;

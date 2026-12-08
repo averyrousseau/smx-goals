@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import FolderHeader from "@/components/FolderHeader.vue";
 import GoalFolderList from "@/components/GoalFolderList.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
 import { useFolders } from "@/utils/goals";
@@ -8,9 +7,7 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListH
 import { add, settingsOutline } from "ionicons/icons";
 import { computed } from "vue";
 
-const { areScoresLoading, scores } = useAPI();
 const folders = useFolders();
-
 const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name)));
 </script>
 
@@ -29,7 +26,6 @@ const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.n
     </IonHeader>
 
     <IonContent>
-      <IonNote class="ion-padding" v-if="areScoresLoading">Loading... {{ scores.length }} scores</IonNote>
       <IonList>
         <IonListHeader class="main-header">
           <IonLabel>Song</IonLabel>

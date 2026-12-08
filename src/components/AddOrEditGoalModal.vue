@@ -19,7 +19,9 @@ const props = defineProps<{
   existingGoal?: Goal
 }>();
 
-const { scores } = useAPI();
+const chartIDs = computed(() => props.charts.map(c => c.id));
+const { useFetchScores } = useAPI();
+const { scores } = useFetchScores(chartIDs.value);
 
 const oldSelectedChart = computed(() => props.existingGoal ? props.charts.find(c => c.id === props.existingGoal?.chartID) : undefined);
 const selectedDifficulty = ref(oldSelectedChart.value?.difficulty_display ?? "basic");

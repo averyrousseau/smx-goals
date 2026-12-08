@@ -2,7 +2,7 @@ import { db } from "@/db";
 import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
 
 const DEFAULT_TTL = 12 * 60 * 60 * 1000; // 12 hours
-export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, ttl: number = DEFAULT_TTL) {
+export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, useCache = true, ttl: number = DEFAULT_TTL) {
   const dbKey = new URL(toValue(baseURL)).pathname.replace("/", "");
   const items = ref<T[]>([]);
   const isLoading = ref(false);
@@ -15,12 +15,12 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, ttl: number = 
     let skipCount = 0;
     
     try {
-      const cached = await db.apiCache.get(dbKey);
+      const cached = useCache ? await db.apiCache.get(dbKey) : undefined;
       const now = Date.now();
       const isCacheExpired = !cached || cached.expiresAt < now;
       
       // if fresh cached data is available, return it immediately and bail
-      if (cached && !isCacheExpired) {
+      if (useCache && cached && !isCacheExpired) {
         console.log("Returning cached data for:", dbKey);
         items.value = cached.payload;
         return;
@@ -52,15 +52,17 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, ttl: number = 
         }
       
         items.value = items.value.concat(data);
-        skipCount += 100; // SMX score browser API only returns a max of 100 items at once
+        skipCount += 100; // SMX score browser API has a hardcoded page limit of 100 items
       }
       
       // update cache with latest data
-      await db.apiCache.put({
-        key: dbKey,
-        payload: JSON.parse(JSON.stringify(items.value)),
-        expiresAt: now + ttl
-      });
+      if (useCache) {
+        await db.apiCache.put({
+          key: dbKey,
+          payload: JSON.parse(JSON.stringify(items.value)),
+          expiresAt: now + ttl
+        });
+      }
     } catch(e) {
       if (e instanceof Error) {
         error.value = e.message;
@@ -69,15 +71,17 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, ttl: number = 
       }
       
       // fall back to stale data
-      const cached = await db.apiCache.get(dbKey);
-      if (cached) items.value = cached.payload;
+      if (useCache) {
+        const cached = await db.apiCache.get(dbKey);
+        if (cached) items.value = cached.payload;
+      }
     } finally {
       isLoading.value = false;
     }
   };
   
   const refetch = async () => {
-    await db.apiCache.delete(dbKey);
+    if (useCache) await db.apiCache.delete(dbKey);
     return fetchPages(baseURL);
   };
     

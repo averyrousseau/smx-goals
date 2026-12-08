@@ -9,18 +9,11 @@ import { useOption } from "./utils/useOption";
  * TODO/notes:
  * - optional: JSON export/import of goals
  * - optional: ability to add arbitrary notes to goals (with an icon showing a goal has a note on it)
- * - only fetch API data since previous fetch (for all three types)
- *   - when fetching, get updated_at timestamp from most recent entry (looks like it's always the first one), then use that as param in request URL
- *   - just append any fetched data rather than wiping and refilling the whole array
- *   - (if no entries yet, just skip the param and fetch everything)
- *   - probably can be done in useFetchAll
- *   - don't forget to completely replace scores when switching usernames
- *   - can probably shorten cache time dramatically once this is implemented
+ * - don't forget to make sure username switching still works after implementing new score fetching
  * - main screen is list of goals by folder
  *   - also have an option to open a link to your current PB, if that's available from the API
  * - in options menu:
- *   - button to manually refresh songs and charts (only pull latest per above)
- *   - separate button to nuke and refetch all stored data (good for if something old is updated or if the DB gets corrupted or something; have a note that goals won't be affected)
+ *   - button to manually refresh songs and charts
  *   - whether to navigate home after adding a goal or remain on new goal page
  *   - sort options (see below)
  * - basic sort options for goals and folders (rather than fine-grained order control)
@@ -31,9 +24,9 @@ import { useOption } from "./utils/useOption";
  * - update the readme to remove the WIP tag and add any further description/notes when you're done
  */
 
-const { isLoading, error } = useAPI();
-watch(error, () => {
-  console.error(error);
+const { isSongDataLoading, songDataError } = useAPI();
+watch(songDataError, () => {
+  console.error(songDataError);
 });
 
 onMounted(async () => {
@@ -70,12 +63,6 @@ onMounted(async () => {
     }
   
     const usernameRef = useOption("username");
-    const { refetchScores } = useAPI();
-    
-    watch(usernameRef, () => {
-      refetchScores();
-    }, { once: true });
-    
     usernameRef.value = username;
   }
 });
@@ -83,7 +70,7 @@ onMounted(async () => {
 
 <template>
   <IonApp>
-    <IonProgressBar v-if="isLoading" type="indeterminate"></IonProgressBar>
+    <IonProgressBar v-if="isSongDataLoading" type="indeterminate"></IonProgressBar>
     <IonRouterOutlet></IonRouterOutlet>
   </IonApp>
 </template>

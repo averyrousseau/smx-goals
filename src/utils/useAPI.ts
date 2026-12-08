@@ -1,4 +1,4 @@
-import { computed, ref } from "vue";
+import { computed, ref, toValue, type MaybeRefOrGetter } from "vue";
 import type { Chart, Score, Song } from "./types";
 import { useFetchAll } from "./useFetchAll";
 import { useOption } from "./useOption";
@@ -21,23 +21,41 @@ const {
 } = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}");
 
 const username = useOption("username");
-const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value ?? ""}%22,%22_group_by%22:%22song_chart_id%22}`);
-const {
-  items: scores,
-  isLoading: areScoresLoading,
-  error: scoresError,
-  refetch: refetchScores
-} = useFetchAll<Score>(scoresEndpoint);
 
-const isLoading = computed(() => areSongsLoading.value || areChartsLoading.value || areScoresLoading.value);
-const error = computed(() => songsError.value || chartsError.value || scoresError.value);
+/**
+ * Rather than fetching all scores in a big batch, we just load them individually as they
+ * become relevant to avoid needing to wait for potentially thousands of scores every time
+ * you need to refresh your goals list.
+ * 
+ * A version of useFetchAll that only retrieves data since the last fetch was attempted, but
+ * it didn't work for scores because _group_by applies AFTER filtering by timestamp, meaning
+ * you only get PBs for that recent time frame, which might be worse than something older.
+ * This caused duplicate scores to sneak in when pulling the latest.
+ * 
+ * This is the exact use case for the API's _having parameter, but that doesn't seem to work
+ * when doing a gt comparison on a timestamp field, potentially due to a bug in the API. (At
+ * least at the time of writing.)
+ */
+function useFetchScores(chartIDs: MaybeRefOrGetter<number[]>) {
+  const endpoint = computed(() => `https://api.smx.573.no/scores?q={"gamer.username":"${username.value ?? ""}","_group_by":"song_chart_id","song_chart_id":{"in":${JSON.stringify(toValue(chartIDs))}}}`);
+  const {
+    items: scores, 
+    isLoading: areScoresLoading,
+    error: scoresError
+  } = useFetchAll<Score>(endpoint, false);
+  
+  return { scores, areScoresLoading, scoresError };
+}
+
+const isSongDataLoading = computed(() => areSongsLoading.value || areChartsLoading.value);
+const songDataError = computed(() => songsError.value || chartsError.value);
 
 export default function useAPI() {  
   return {
     songs, refetchSongs,
     charts, refetchCharts,
-    scores, refetchScores,
-    areSongsLoading, areChartsLoading, areScoresLoading,
-    isLoading, error
+    useFetchScores,
+    areSongsLoading, areChartsLoading,
+    isSongDataLoading, songDataError
   };
 }

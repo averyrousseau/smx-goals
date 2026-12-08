@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { showToast } from '@/utils/general-utils';
-import useAPI from '@/utils/useAPI';
 import { useOption } from '@/utils/useOption';
 import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonSelect, IonSelectOption } from '@ionic/vue';
 import { watch } from 'vue';
@@ -8,14 +7,15 @@ import { watch } from 'vue';
 const username = useOption("username");
 const goalAnimationIntensity = useOption("goalAnimationIntensity");
 
-const { refetchScores, areScoresLoading } = useAPI();
+// TODO: see notes in refreshscoresbutton
+const areScoresLoading = false;
+
 watch(username, (newUsername, oldUsername) => { 
   if (newUsername === "") {
     showToast("Username cannot be blank");
     username.value = oldUsername;
   } else if (oldUsername !== undefined && oldUsername !== "") {
-    showToast("Username updated; refreshing scores...");
-    refetchScores();
+    showToast("Username updated");
   }
 });
 </script>
