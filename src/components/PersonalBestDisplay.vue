@@ -7,7 +7,8 @@ import ClearTypeDisplay from './ClearTypeDisplay.vue';
 
 const props = defineProps<{
   score?: Score,
-  goalType?: PrimaryGoalType
+  goalType?: PrimaryGoalType,
+  loading?: boolean
 }>();
 
 const scoreTimestamp = computed(() => {
@@ -22,8 +23,11 @@ const scoreTimestamp = computed(() => {
 </script>
 
 <template>
-  <IonItem>      
-    <IonLabel v-if="score === undefined">Not played yet</IonLabel>
+  <IonItem>
+    <IonLabel v-if="loading">
+      <IonNote>Loading...</IonNote>
+    </IonLabel>
+    <IonLabel v-else-if="score === undefined">Not played yet</IonLabel>
       
     <template v-else>
       <StarDisplay :score slot="start" />

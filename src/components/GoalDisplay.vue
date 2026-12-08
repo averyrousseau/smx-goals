@@ -12,7 +12,8 @@ import { isGoalMet } from '@/utils/score-parsing.ts';
 
 const props = defineProps<{
   goal: Goal,
-  score?: Score
+  score?: Score,
+  loading?: boolean
 }>();
 
 const { charts, songs } = useAPI();
@@ -77,7 +78,8 @@ function markCompleted() {
       </h2>
       <p class="best-score">
         Best:
-        <template v-if="score === undefined">Not played yet</template>
+        <template v-if="loading">Loading...</template>
+        <template v-else-if="score === undefined">Not played yet</template>
         <template v-else>
           {{ score.score.toLocaleString("en-US") }}
           <StarDisplay v-if="goal.primary === 'stars'" :score />

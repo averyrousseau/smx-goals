@@ -21,7 +21,7 @@ const props = defineProps<{
 
 const chartIDs = computed(() => props.charts.map(c => c.id));
 const { useFetchScores } = useAPI();
-const { scores, refetchScores } = useFetchScores(chartIDs.value);
+const { scores, refetchScores, areScoresLoading } = useFetchScores(chartIDs.value);
 
 const oldSelectedChart = computed(() => props.existingGoal ? props.charts.find(c => c.id === props.existingGoal?.chartID) : undefined);
 const selectedDifficulty = ref(oldSelectedChart.value?.difficulty_display ?? "basic");
@@ -72,7 +72,7 @@ async function submit() {
     <IonToolbar>
       <IonTitle>{{ props.existingGoal ? "Edit" : "New" }} Goal: {{ song.title }}</IonTitle>
       <IonButtons slot="primary">
-        <RefreshScoresButton @refresh="refetchScores" />
+        <RefreshScoresButton @refresh="refetchScores" :disabled="areScoresLoading" />
       </IonButtons>
     </IonToolbar>
   </IonHeader>
@@ -81,7 +81,7 @@ async function submit() {
     
     <IonList lines="full">
       <IonLabel>Your Best: </IonLabel>
-      <PersonalBestDisplay :score="currentPB" />
+      <PersonalBestDisplay :loading="areScoresLoading" :score="currentPB" />
       
       <IonItem>
         <IonSelect label="Goal Type" interface="popover" v-model="selectedPrimaryType">

@@ -12,6 +12,11 @@ const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.n
 const groupedGoalFolders = useTemplateRef("grouped-goal-folder");
 const ungroupedGoalFolder = useTemplateRef("ungrouped-goal-folder");
 
+const areScoresLoading = computed(() => {
+  const groupedResult = groupedGoalFolders.value?.reduce((result, f) => result || (f?.areScoresLoading ?? false), false);
+  return groupedResult || ungroupedGoalFolder.value?.areScoresLoading;
+});
+
 function handleRefresh() {
   groupedGoalFolders.value?.forEach(f => f?.refetchScores());
   ungroupedGoalFolder.value?.refetchScores();
@@ -24,7 +29,7 @@ function handleRefresh() {
       <IonToolbar>
         <IonTitle>StepManiaX Goals</IonTitle>
         <IonButtons slot="primary">
-          <RefreshScoresButton @refresh="handleRefresh" />
+          <RefreshScoresButton @refresh="handleRefresh" :disabled="areScoresLoading" />
           <IonButton router-link="/options">
             <IonIcon slot="icon-only" :icon="settingsOutline" />
           </IonButton>
