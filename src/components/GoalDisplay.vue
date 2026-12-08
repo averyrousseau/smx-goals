@@ -100,8 +100,11 @@ function markCompleted() {
 h2 {
   align-items: flex-start;
   display: flex;
-  font-weight: bold;
   gap: 8px;
+  
+  .song-title, p {
+    font-weight: bold;
+  }
 }
 
 .song-title {
