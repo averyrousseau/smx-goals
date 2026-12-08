@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import { showToast } from '@/utils/general-utils';
+import useAPI from '@/utils/useAPI';
 import { useOption } from '@/utils/useOption';
-import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonSelect, IonSelectOption } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonSelect, IonSelectOption, IonButton } from '@ionic/vue';
 import { watch } from 'vue';
 
 const username = useOption("username");
 const goalAnimationIntensity = useOption("goalAnimationIntensity");
+
+const { refetchSongs, refetchCharts } = useAPI();
+function refetchSongData() {
+  refetchSongs();
+  refetchCharts();
+}
 
 watch(username, (newUsername, oldUsername) => { 
   if (newUsername === "") {
@@ -33,12 +40,17 @@ watch(username, (newUsername, oldUsername) => {
         <IonItem>
           <IonInput label="SMX username" :value="username" @ionChange="e => username = e.target.value + ''" />
         </IonItem>
+        
         <IonItem>
           <IonSelect label="Goal check animation" v-model="goalAnimationIntensity" interface="popover">
             <IonSelectOption value="high">Default</IonSelectOption>
             <IonSelectOption value="med">Low intensity</IonSelectOption>
             <IonSelectOption value="off">Off</IonSelectOption>
           </IonSelect>
+        </IonItem>
+        
+        <IonItem>
+          <IonButton slot="end" @click="refetchSongData">Manually refresh song data</IonButton>
         </IonItem>
       </IonList>
     </IonContent>
