@@ -9,12 +9,11 @@ import { useOption } from "./utils/useOption";
  * TODO/notes:
  * - optional: JSON export/import of goals
  * - optional: ability to add arbitrary notes to goals (with an icon showing a goal has a note on it)
- * - don't forget to make sure username switching still works after implementing new score fetching
  * - main screen is list of goals by folder
- *   - also have an option to open a link to your current PB, if that's available from the API
+ *   - also have an option to open a link to your current PB
  * - in options menu:
- *   - button to manually refresh songs and charts
  *   - whether to navigate home after adding a goal or remain on new goal page
+ *   - whether to show links to PBs on goal list
  *   - sort options (see below)
  * - basic sort options for goals and folders (rather than fine-grained order control)
  *   - charts: name, difficulty (grouped by level), difficulty (purely ordered by number), goal type
