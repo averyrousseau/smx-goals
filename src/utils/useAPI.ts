@@ -10,33 +10,36 @@ const {
   items: songs,
   isLoading: areSongsLoading,
   error: songsError,
-  refetch: refetchSongs
-} = useFetchAll<Song>("https://api.smx.573.no/songs");
+  refetch: refetchSongs,
+  reset: resetSongs
+} = useFetchAll<Song>("https://api.smx.573.no/songs?q={%22_sort_by%22:%22created_at%22}");
 
 const {
   items: charts,
   isLoading: areChartsLoading,
   error: chartsError,
-  refetch: refetchCharts
-} = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}");
+  refetch: refetchCharts,
+  reset: resetCharts
+} = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]},%22_sort_by%22:%22created_at%22}");
 
 const username = useOption("username");
-const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value ?? ""}%22,%22_group_by%22:%22song_chart_id%22}`);
+const scoresEndpoint = computed(() => `https://api.smx.573.no/scores?q={%22gamer.username%22:%22${username.value ?? ""}%22,%22_group_by%22:%22song_chart_id%22,%22_sort_by%22:%22created_at%22}`);
 const {
   items: scores,
   isLoading: areScoresLoading,
   error: scoresError,
-  refetch: refetchScores
-} = useFetchAll<Score>(scoresEndpoint);
+  refetch: refetchScores,
+  reset: resetScores
+} = useFetchAll<Score>(scoresEndpoint, 0); // always fetch fresh scores
 
 const isLoading = computed(() => areSongsLoading.value || areChartsLoading.value || areScoresLoading.value);
 const error = computed(() => songsError.value || chartsError.value || scoresError.value);
 
 export default function useAPI() {  
   return {
-    songs, refetchSongs,
-    charts, refetchCharts,
-    scores, refetchScores,
+    songs, refetchSongs, resetSongs,
+    charts, refetchCharts, resetCharts,
+    scores, refetchScores, resetScores,
     areSongsLoading, areChartsLoading, areScoresLoading,
     isLoading, error
   };

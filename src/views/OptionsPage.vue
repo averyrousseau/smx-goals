@@ -8,14 +8,14 @@ import { watch } from 'vue';
 const username = useOption("username");
 const goalAnimationIntensity = useOption("goalAnimationIntensity");
 
-const { refetchScores, areScoresLoading } = useAPI();
+const { resetScores, areScoresLoading } = useAPI();
 watch(username, (newUsername, oldUsername) => { 
   if (newUsername === "") {
     showToast("Username cannot be blank");
     username.value = oldUsername;
   } else if (oldUsername !== undefined && oldUsername !== "") {
-    showToast("Username updated; refreshing scores...");
-    refetchScores();
+    showToast("Username updated; pulling scores...");
+    resetScores();
   }
 });
 </script>
@@ -37,7 +37,7 @@ watch(username, (newUsername, oldUsername) => {
           <IonInput :disabled="areScoresLoading" label="SMX username" :value="username" @ionChange="e => username = e.target.value + ''" />
         </IonItem>
         <IonItem>
-          <IonSelect label="Goal check animiation" v-model="goalAnimationIntensity" interface="popover">
+          <IonSelect label="Goal check animation" v-model="goalAnimationIntensity" interface="popover">
             <IonSelectOption value="high">Default</IonSelectOption>
             <IonSelectOption value="med">Low intensity</IonSelectOption>
             <IonSelectOption value="off">Off</IonSelectOption>

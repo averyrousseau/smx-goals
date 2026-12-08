@@ -2,6 +2,7 @@
 import FolderHeader from "@/components/FolderHeader.vue";
 import GoalFolderList from "@/components/GoalFolderList.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
+import { db } from "@/db";
 import { useFolders } from "@/utils/goals";
 import useAPI from "@/utils/useAPI";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonNote } from "@ionic/vue";
@@ -12,6 +13,12 @@ const { areScoresLoading, scores } = useAPI();
 const folders = useFolders();
 
 const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name)));
+
+function deleteLatestScore() {
+  db.apiCache.where({ key: "scores" }).modify(scoresEntry => {
+    scoresEntry.payload.splice(0, 1);
+  });
+}
 </script>
 
 <template>
@@ -29,6 +36,8 @@ const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.n
     </IonHeader>
 
     <IonContent>
+      <IonButton color="danger" @click="deleteLatestScore">Delete latest score</IonButton>
+      
       <IonNote class="ion-padding" v-if="areScoresLoading">Loading... {{ scores.length }} scores</IonNote>
       <IonList>
         <IonListHeader class="main-header">
