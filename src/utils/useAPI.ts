@@ -1,7 +1,8 @@
-import { computed, ref, toValue, type MaybeRefOrGetter } from "vue";
+import { computed, ref, toValue, watch, type MaybeRefOrGetter } from "vue";
 import type { Chart, Score, Song } from "./types";
 import { useFetchAll } from "./useFetchAll";
 import { useOption } from "./useOption";
+import { unwrapObjectRef } from "./general-utils";
 
 // scores contain both song and chart data, but searching across all scores takes WAY too long
 // so we just suck it up and grab songs and charts separately to get info on things you haven't scored on
@@ -43,6 +44,10 @@ function useFetchScores(chartIDs: MaybeRefOrGetter<number[]>) {
     isLoading: areScoresLoading,
     error: scoresError
   } = useFetchAll<Score>(endpoint, false);
+  
+  watch(scores, () => {
+    console.log("Scores loaded:", unwrapObjectRef(scores));
+  });
   
   return { scores, areScoresLoading, scoresError };
 }

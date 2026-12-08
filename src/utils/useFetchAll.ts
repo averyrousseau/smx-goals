@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
+import { unwrapObjectRef } from "./general-utils";
 
 const DEFAULT_TTL = 12 * 60 * 60 * 1000; // 12 hours
 export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, useCache = true, ttl: number = DEFAULT_TTL) {
@@ -26,7 +27,7 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, useCache = tru
         return;
       }
       
-      console.log("Fetching fresh data for:", dbKey);
+      if (useCache) console.log("Fetching fresh data for:", dbKey);
       const baseURLValue = toValue(baseURL);
       const baseURLNoOptions = baseURLValue.split("?")[0];
       const baseOptions = JSON.parse(new URL(baseURLValue).searchParams.get("q") || "{}");
@@ -59,7 +60,7 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, useCache = tru
       if (useCache) {
         await db.apiCache.put({
           key: dbKey,
-          payload: JSON.parse(JSON.stringify(items.value)),
+          payload: unwrapObjectRef(items),
           expiresAt: now + ttl
         });
       }
