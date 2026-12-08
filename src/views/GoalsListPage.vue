@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import GoalFolderList from "@/components/GoalFolderList.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
+import SongDataLoadingMessage from "@/components/SongDataLoadingMessage.vue";
 import { useFolders } from "@/utils/goals";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonNote } from "@ionic/vue";
 import { add, settingsOutline } from "ionicons/icons";
@@ -38,6 +39,7 @@ function handleRefresh() {
     </IonHeader>
 
     <IonContent>
+      <SongDataLoadingMessage />
       <IonList>
         <IonListHeader class="main-header">
           <IonLabel>Song</IonLabel>

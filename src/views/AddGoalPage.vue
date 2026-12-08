@@ -4,6 +4,7 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonLabel
 import SongDisplay from '@/components/SongDisplay.vue';
 import { computed, ref } from 'vue';
 import { showAddOrEditGoalModal } from '@/utils/goals';
+import SongDataLoadingMessage from '@/components/SongDataLoadingMessage.vue';
 
 const { songs, charts, areSongsLoading, areChartsLoading } = useAPI();
 
@@ -32,7 +33,7 @@ const filteredSongs = computed(() => {
     </IonHeader>
 
     <IonContent>
-      <IonNote class="ion-padding" v-if="areSongsLoading || areChartsLoading">Loading... {{ songs.length }} songs, {{ charts.length }} charts</IonNote>
+      <SongDataLoadingMessage />
       <IonList>
         <SongDisplay
           v-for="song in filteredSongs"
