@@ -42,14 +42,15 @@ function useFetchScores(chartIDs: MaybeRefOrGetter<number[]>) {
   const {
     items: scores, 
     isLoading: areScoresLoading,
-    error: scoresError
+    error: scoresError,
+    refetch: refetchScores
   } = useFetchAll<Score>(endpoint, false);
   
   watch(scores, () => {
     console.log("Scores loaded:", unwrapObjectRef(scores));
   });
   
-  return { scores, areScoresLoading, scoresError };
+  return { scores, areScoresLoading, scoresError, refetchScores };
 }
 
 const isSongDataLoading = computed(() => areSongsLoading.value || areChartsLoading.value);

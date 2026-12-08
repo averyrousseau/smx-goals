@@ -2,13 +2,20 @@
 import GoalFolderList from "@/components/GoalFolderList.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
 import { useFolders } from "@/utils/goals";
-import useAPI from "@/utils/useAPI";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonNote } from "@ionic/vue";
 import { add, settingsOutline } from "ionicons/icons";
-import { computed } from "vue";
+import { computed, useTemplateRef } from "vue";
 
 const folders = useFolders();
 const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name)));
+
+const groupedGoalFolders = useTemplateRef("grouped-goal-folder");
+const ungroupedGoalFolder = useTemplateRef("ungrouped-goal-folder");
+
+function handleRefresh() {
+  groupedGoalFolders.value?.forEach(f => f?.refetchScores());
+  ungroupedGoalFolder.value?.refetchScores();
+}
 </script>
 
 <template>
@@ -17,7 +24,7 @@ const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.n
       <IonToolbar>
         <IonTitle>StepManiaX Goals</IonTitle>
         <IonButtons slot="primary">
-          <RefreshScoresButton />
+          <RefreshScoresButton @refresh="handleRefresh" />
           <IonButton router-link="/options">
             <IonIcon slot="icon-only" :icon="settingsOutline" />
           </IonButton>
@@ -31,10 +38,8 @@ const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.n
           <IonLabel>Song</IonLabel>
           <IonLabel>Goal</IonLabel>
         </IonListHeader>
-        <template v-for="folder in sortedFolders">
-          <GoalFolderList :folder />
-        </template>
-        <GoalFolderList :folder="{ id: -1, name: '(Ungrouped)' }" />
+        <GoalFolderList v-for="folder in sortedFolders" ref="grouped-goal-folder" :folder />
+        <GoalFolderList ref="ungrouped-goal-folder" :folder="{ id: -1, name: '(Ungrouped)' }" />
       </IonList>
       <IonFab slot="fixed" vertical="bottom" horizontal="end">
         <IonFabButton router-link="/add-goal">

@@ -16,11 +16,13 @@ const goalsInFolder = computed(() => goals.value?.filter(g => g.folderID === pro
 
 const chartIDs = computed(() => goalsInFolder.value?.map(g => g.chartID) || []);
 const { useFetchScores } = useAPI();
-const { scores } = useFetchScores(chartIDs);
+const { scores, refetchScores } = useFetchScores(chartIDs);
 
 function getScore(chartID: number) {
   return scores.value.find(s => s.song_chart_id === chartID);
 }
+
+defineExpose({ refetchScores });
 
 const animationIntensity = useOption("goalAnimationIntensity");
 const listName = computed(() => ({

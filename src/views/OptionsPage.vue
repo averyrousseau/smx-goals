@@ -7,7 +7,7 @@ import { watch } from 'vue';
 const username = useOption("username");
 const goalAnimationIntensity = useOption("goalAnimationIntensity");
 
-// TODO: see notes in refreshscoresbutton
+// TODO
 const areScoresLoading = false;
 
 watch(username, (newUsername, oldUsername) => { 
