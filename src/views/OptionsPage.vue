@@ -7,9 +7,6 @@ import { watch } from 'vue';
 const username = useOption("username");
 const goalAnimationIntensity = useOption("goalAnimationIntensity");
 
-// TODO
-const areScoresLoading = false;
-
 watch(username, (newUsername, oldUsername) => { 
   if (newUsername === "") {
     showToast("Username cannot be blank");
@@ -34,7 +31,7 @@ watch(username, (newUsername, oldUsername) => {
     <IonContent>
       <IonList>
         <IonItem>
-          <IonInput :disabled="areScoresLoading" label="SMX username" :value="username" @ionChange="e => username = e.target.value + ''" />
+          <IonInput label="SMX username" :value="username" @ionChange="e => username = e.target.value + ''" />
         </IonItem>
         <IonItem>
           <IonSelect label="Goal check animation" v-model="goalAnimationIntensity" interface="popover">
