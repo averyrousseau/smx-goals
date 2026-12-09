@@ -34,6 +34,7 @@ const selectedClearType = ref<ClearType>((props.existingGoal && props.existingGo
 const enteredNotes = ref((props.existingGoal && props.existingGoal.notes) || "");
   
 const folders = useFolders();
+const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name)));
 const selectedFolder = ref(props.existingGoal?.folderID ?? -1);
 const selectedFolderName = ref("");
 const newFolderMode = ref(false);
@@ -128,7 +129,7 @@ async function submit() {
         <template v-if="!newFolderMode">
           <IonSelect v-model="selectedFolder" label="Folder" interface="popover">
             <IonSelectOption :value="-1">(None)</IonSelectOption>
-            <IonSelectOption v-for="folder in folders" :value="folder.id">{{ folder.name }}</IonSelectOption>
+            <IonSelectOption v-for="folder in sortedFolders" :value="folder.id">{{ folder.name }}</IonSelectOption>
           </IonSelect>
           <IonButton slot="end" @click="newFolderMode = true">
             <IonIcon :icon="add" slot="icon-only" />
