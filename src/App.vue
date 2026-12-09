@@ -10,7 +10,6 @@ import { useOption } from "./utils/useOption";
  * - optional: JSON export/import of goals
  * - in options menu:
  *   - whether to navigate home after adding a goal or remain on new goal page
- *   - whether to show links to PBs on goal list or add/edit goal modal
  *   - whether star goals should always require passing or strictly check star count regardless of pass/fail (and make the default the former, currently does the latter)
  *   - same as above but for clear type goals (it's technically possible to fail and FC a song at the same time)
  *   - sort options (see below)
