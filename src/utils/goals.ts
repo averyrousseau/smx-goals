@@ -38,7 +38,8 @@ export async function showAddOrEditGoalModal(song: Song, charts: Chart[], existi
     folderID: data.folderID,
     chartID: selectedChart.id,
     primary: data.primaryType,
-    secondary: data.secondaryType
+    secondary: data.secondaryType,
+    notes: data.notes
   };
   
   if (existingGoal) {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Song, Chart, PrimaryGoalType, StarCount, ClearType, Goal } from '@/utils/types';
-import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonList, IonSelect, IonSelectOption, IonTitle, IonToolbar, modalController, IonIcon } from '@ionic/vue';
+import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonList, IonSelect, IonSelectOption, IonTitle, IonToolbar, modalController, IonIcon, IonTextarea } from '@ionic/vue';
 import ChartsList from './ChartsList.vue';
 import { ref, computed } from 'vue';
 import PersonalBestDisplay from './PersonalBestDisplay.vue';
@@ -31,6 +31,7 @@ const selectedPrimaryType = ref<PrimaryGoalType>(props.existingGoal?.primary ?? 
 const selectedStarCount = ref<StarCount>((props.existingGoal && props.existingGoal.primary === "stars" && props.existingGoal.secondary) || 1);
 const selectedScore = ref((props.existingGoal && props.existingGoal.primary === "score" && props.existingGoal.secondary) || 0);
 const selectedClearType = ref<ClearType>((props.existingGoal && props.existingGoal.primary === "cleartype" && props.existingGoal.secondary) || "clear");
+const enteredNotes = ref((props.existingGoal && props.existingGoal.notes) || "");
   
 const folders = useFolders();
 const selectedFolder = ref(props.existingGoal?.folderID ?? -1);
@@ -62,7 +63,8 @@ async function submit() {
       "score": parseInt(selectedScore.value + ""),
       "cleartype": selectedClearType.value
     }[selectedPrimaryType.value],
-    folderID
+    folderID,
+    notes: enteredNotes.value
   }, "confirm");
 }
 </script>
@@ -138,6 +140,10 @@ async function submit() {
             <IonIcon :icon="close" slot="icon-only" />
           </IonButton>
         </template>
+      </IonItem>
+      
+      <IonItem>
+        <IonTextarea v-model="enteredNotes" label="Notes" />
       </IonItem>
     </IonList>    
     <IonButton class="ion-margin-top" expand="block" @click="submit">{{ props.existingGoal ? "Update" : "Add" }}</IonButton>

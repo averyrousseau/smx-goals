@@ -113,6 +113,7 @@ interface BaseGoal {
   folderID: number,
   chartID: number,
   primary: PrimaryGoalType,
+  notes: string
 }
 
 interface ScoreGoal extends BaseGoal {
