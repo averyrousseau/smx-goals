@@ -8,12 +8,6 @@ import { useOption } from "./utils/useOption";
 /**
  * TODO/notes:
  * - optional: JSON export/import of goals
- * - ability to add arbitrary notes to goals (with an icon showing a goal has a note on it)
- *   - maybe show icon next to ChartDisplay / difficulty level? make sure it doesn't get cut off on smaller browser widths
- *   - just put the note in the add/edit goal modal as a text input (not a textarea to keep modal size down) and include as a regular string field in the data
- *   - tapping the icon shows your note as an alert or whatever
- * - main screen is list of goals by folder
- *   - also have a button next to your best score that links to the play on scores.smx.com (consider also adding to add/edit goal modal)
  * - in options menu:
  *   - whether to navigate home after adding a goal or remain on new goal page
  *   - whether to show links to PBs on goal list or add/edit goal modal
