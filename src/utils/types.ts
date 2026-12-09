@@ -1,6 +1,6 @@
 export interface APICacheEntry {
   key: string,
-  payload: any[],
+  payload: Song[] | Chart[] | Score[],
   expiresAt: number
 }
 
@@ -12,7 +12,7 @@ export interface Song {
   cover_path: string,
   cover_thumb: string,
   created_at: string,
-  extra: {},
+  extra: object,
   family_filter: boolean,
   first_beat: number,
   first_ms: number,

@@ -1,9 +1,10 @@
 import { db } from "@/db";
 import { ref, toValue, watchEffect, type MaybeRefOrGetter } from "vue";
 import { unwrapObjectRef } from "./general-utils";
+import type { Chart, Score, Song } from "./types";
 
 const DEFAULT_TTL = 12 * 60 * 60 * 1000; // 12 hours
-export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, useCache = true, ttl: number = DEFAULT_TTL) {
+export function useFetchAll<T extends Song | Chart | Score>(baseURL: MaybeRefOrGetter<string>, useCache = true, ttl: number = DEFAULT_TTL) {
   const dbKey = new URL(toValue(baseURL)).pathname.replace("/", "");
   const items = ref<T[]>([]);
   const isLoading = ref(false);
@@ -23,7 +24,7 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, useCache = tru
       // if fresh cached data is available, return it immediately and bail
       if (useCache && cached && !isCacheExpired) {
         console.log("Returning cached data for:", dbKey);
-        items.value = cached.payload;
+        items.value = cached.payload as T[];
         return;
       }
       
@@ -74,7 +75,7 @@ export function useFetchAll<T>(baseURL: MaybeRefOrGetter<string>, useCache = tru
       // fall back to stale data
       if (useCache) {
         const cached = await db.apiCache.get(dbKey);
-        if (cached) items.value = cached.payload;
+        if (cached) items.value = cached.payload as T[];
       }
     } finally {
       isLoading.value = false;
