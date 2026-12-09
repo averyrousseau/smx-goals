@@ -140,7 +140,8 @@ export interface Folder {
 
 export interface Options {
   username?: string,
-  goalAnimationIntensity?: "high" | "med" | "off"
+  goalAnimationIntensity?: "high" | "med" | "off",
+  goalSortOrder?: "default" | "name" | "diffmode" | "difflevel" | "goaltype" | "bestscore"
 }
 
 export interface OptionsList {
