@@ -2,7 +2,6 @@
 import { alertController, IonApp, IonProgressBar, IonRouterOutlet } from "@ionic/vue";
 import useAPI from "./utils/useAPI";
 import { onMounted, watch } from "vue";
-import { db } from "./db";
 import { useOption } from "./utils/useOption";
 
 /**
@@ -37,19 +36,10 @@ watch(songDataError, () => {
 });
 
 onMounted(async () => {
-  const initialOptions = await db.options.get("main");
-  
-  // set up options for first run
-  if (!initialOptions) {
-    await db.options.put({
-      key: "main",
-      options: {}
-    });
-  }
+  const username = useOption("username");
   
   // prompt to enter SMX username if none is set
-  // separate from the above b/c refreshing/leaving the page while prompt is up can cause options to be init'd but not username
-  if (!initialOptions || !initialOptions.options.username) {
+  if (!username.value) {
     const showPrompt = async () => {
       const alert = await alertController.create({
         header: "Enter your SMX username",
@@ -64,13 +54,12 @@ onMounted(async () => {
       return data.values.username;
     }
   
-    let username = "";
-    while (username === "") {
-      username = await showPrompt();
+    let entered = "";
+    while (entered === "") {
+      entered = await showPrompt();
     }
   
-    const usernameRef = useOption("username");
-    usernameRef.value = username;
+    username.value = entered;
   }
 });
 </script>

@@ -17,7 +17,9 @@ function refetchSongData() {
 watch(username, (newUsername, oldUsername) => { 
   if (newUsername === "") {
     showToast("Username cannot be blank");
-    username.value = oldUsername;
+    setTimeout(() => {
+      username.value = oldUsername;
+    }, 0);
   } else if (oldUsername !== undefined && oldUsername !== "") {
     showToast("Username updated");
   }
@@ -42,7 +44,7 @@ watch(username, (newUsername, oldUsername) => {
         </IonItem>
         
         <IonItem>
-          <IonSelect label="Goal check animation" v-model="goalAnimationIntensity" interface="popover">
+          <IonSelect label="Goal check animation" v-model="goalAnimationIntensity" interface="action-sheet">
             <IonSelectOption value="high">Default</IonSelectOption>
             <IonSelectOption value="med">Low intensity</IonSelectOption>
             <IonSelectOption value="off">Off</IonSelectOption>
