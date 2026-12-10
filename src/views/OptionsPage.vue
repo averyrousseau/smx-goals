@@ -87,18 +87,18 @@ const folders = useFolders();
         </IonItem>
         
         <IonItem>
-          <IonToggle
-            v-model="requireClearForStarGoals"
-            helperText="If unchecked, e.g. a 2-star lifebar fail counts as clearing a 1 or 2-star goal."
-          >Require clear for star goals</IonToggle>
-        </IonItem>
-        
-        <IonItem>
           <IonSelect label="Goal check animation" v-model="goalAnimationIntensity" interface="action-sheet">
             <IonSelectOption value="high">Default</IonSelectOption>
             <IonSelectOption value="med">Low intensity</IonSelectOption>
             <IonSelectOption value="off">Off</IonSelectOption>
           </IonSelect>
+        </IonItem>
+        
+        <IonItem>
+          <IonToggle
+            v-model="requireClearForStarGoals"
+            helperText="If unchecked, e.g. a 2-star lifebar fail counts as clearing a 1 or 2-star goal."
+          >Require clear for star goals</IonToggle>
         </IonItem>
         
         <!-- disabled while loading to prevent duplicate fetches -->
