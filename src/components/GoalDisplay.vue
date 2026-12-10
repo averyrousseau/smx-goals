@@ -11,6 +11,7 @@ import { deleteGoal, showAddOrEditGoalModal } from '@/utils/goals.ts';
 import { isGoalMet } from '@/utils/score-parsing.ts';
 import { document } from "ionicons/icons";
 import { useOption } from '@/utils/useOption.ts';
+import LinkToScore from './LinkToScore.vue';
 
 const props = defineProps<{
   goal: Goal,
@@ -100,7 +101,7 @@ async function showNotesPopup() {
         <template v-if="loading">Loading...</template>
         <template v-else-if="score === undefined">Not played yet</template>
         <template v-else>
-          {{ score.score.toLocaleString("en-US") }}
+          <LinkToScore @click.stop :score>{{ score.score.toLocaleString("en-US") }}</LinkToScore>
           <StarDisplay v-if="goal.primary === 'stars'" :score />
           <ClearTypeDisplay v-else-if="goal.primary === 'cleartype'" :score />
         </template>
@@ -148,6 +149,10 @@ h2 {
   align-items: center;
   display: flex;
   gap: 5px;
+  
+  a {
+    text-decoration: none;
+  }
   
   ion-thumbnail {
     --size: 25px;
