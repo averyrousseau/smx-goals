@@ -178,7 +178,6 @@ h2 {
 }
 
 .completed {
-  overflow: visible;
   position: relative;
   
   ion-thumbnail, ion-label, .goal-secondary {
