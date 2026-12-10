@@ -38,7 +38,14 @@ const username = useOption("username");
  * least at the time of writing.)
  */
 function useFetchScores(chartIDs: MaybeRefOrGetter<number[]>) {
-  const endpoint = computed(() => `https://api.smx.573.no/scores?q={"gamer.username":"${username.value ?? ""}","_group_by":"song_chart_id","song_chart_id":{"in":${JSON.stringify(toValue(chartIDs))}}}`);
+  // secret debug option to only load scores with a given comma-separated list of IDs, ignoring username or anything else
+  // not very efficient since you wind up loading the same list of scores a bunch of times, but whatever it works
+  const debugScores = localStorage.getItem("debugScores");
+  
+  const endpoint = debugScores ?
+    `https://api.smx.573.no/scores?q={"id":{"in":[${debugScores}]}}` :
+    computed(() => `https://api.smx.573.no/scores?q={"gamer.username":"${username.value ?? ""}","_group_by":"song_chart_id","song_chart_id":{"in":${JSON.stringify(toValue(chartIDs))}}}`);
+  
   const {
     items: scores, 
     isLoading: areScoresLoading,
