@@ -3,7 +3,7 @@ import { showToast } from '@/utils/general-utils';
 import { showBackupAlert, showRestoreAlert, useFolders, useGoals } from '@/utils/goals';
 import useAPI from '@/utils/useAPI';
 import { useOption } from '@/utils/useOption';
-import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonSelect, IonSelectOption, IonButton } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonSelect, IonSelectOption, IonButton, IonToggle } from '@ionic/vue';
 import { watch } from 'vue';
 
 const username = useOption("username");
@@ -12,6 +12,7 @@ const goalSortOrder = useOption("goalSortOrder");
 const goalSortDirection = useOption("goalSortDirection");
 const folderSortOrder = useOption("folderSortOrder");
 const folderSortDirection = useOption("folderSortDirection");
+const autoUpdateSongData = useOption("autoUpdateSongData");
 
 watch(username, (newUsername, oldUsername) => { 
   if (newUsername === "") {
@@ -89,6 +90,11 @@ const folders = useFolders();
             <IonSelectOption value="med">Low intensity</IonSelectOption>
             <IonSelectOption value="off">Off</IonSelectOption>
           </IonSelect>
+        </IonItem>
+        
+        <!-- TODO: disable while songs/charts are loading? -->
+        <IonItem>
+          <IonToggle v-model="autoUpdateSongData">Auto-update song data</IonToggle>
         </IonItem>
         
         <IonItem>

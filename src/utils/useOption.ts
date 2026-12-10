@@ -1,12 +1,14 @@
 import type { Options } from "./types";
 import { useLocalStorage } from "@vueuse/core";
 
-const DEFAULT_OPTION_VALUES: Partial<Options> = {
+// TODO: can you mark the type as Required<> here actually, and put username: "" without breaking the initial load?
+const DEFAULT_OPTION_VALUES: Options = {
   goalAnimationIntensity: "high",
   goalSortOrder: "default",
   goalSortDirection: "asc",
   folderSortOrder: "default",
-  folderSortDirection: "asc"
+  folderSortDirection: "asc",
+  autoUpdateSongData: true
 };
 
 export function useOption<T extends keyof Options>(key: T) {

@@ -144,10 +144,6 @@ export interface Options {
   goalSortOrder?: "default" | "name" | "diffmode" | "difflevel" | "goaltype" | "bestscore",
   goalSortDirection?: "asc" | "desc",
   folderSortOrder?: "default" | "name",
-  folderSortDirection?: "asc" | "desc"
-}
-
-export interface OptionsList {
-  key: string;
-  options: Options
+  folderSortDirection?: "asc" | "desc",
+  autoUpdateSongData?: boolean
 }

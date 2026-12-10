@@ -1,4 +1,4 @@
-import { computed, ref, toValue, watch, type MaybeRefOrGetter } from "vue";
+import { computed, toValue, watch, type MaybeRefOrGetter } from "vue";
 import type { Chart, Score, Song } from "./types";
 import { useFetchAll } from "./useFetchAll";
 import { useOption } from "./useOption";
@@ -7,19 +7,25 @@ import { unwrapObjectRef } from "./general-utils";
 // scores contain both song and chart data, but searching across all scores takes WAY too long
 // so we just suck it up and grab songs and charts separately to get info on things you haven't scored on
 
+const autoUpdateSongData = useOption("autoUpdateSongData");
+
 const {
   items: songs,
   isLoading: areSongsLoading,
   error: songsError,
   refetch: refetchSongs
-} = useFetchAll<Song>("https://api.smx.573.no/songs");
+} = useFetchAll<Song>("https://api.smx.573.no/songs", {
+  useCacheTimeout: autoUpdateSongData
+});
 
 const {
   items: charts,
   isLoading: areChartsLoading,
   error: chartsError,
   refetch: refetchCharts
-} = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}");
+} = useFetchAll<Chart>("https://api.smx.573.no/charts?q={%22difficulty_display%22:{%22nin%22:[%22edit%22]}}", {
+  useCacheTimeout: autoUpdateSongData
+});
 
 const username = useOption("username");
 
@@ -51,7 +57,7 @@ function useFetchScores(chartIDs: MaybeRefOrGetter<number[]>) {
     isLoading: areScoresLoading,
     error: scoresError,
     refetch: refetchScores
-  } = useFetchAll<Score>(endpoint, false);
+  } = useFetchAll<Score>(endpoint, { useCache: false });
   
   watch(scores, () => {
     console.log("Scores loaded:", unwrapObjectRef(scores));
