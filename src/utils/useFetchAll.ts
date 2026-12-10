@@ -22,11 +22,10 @@ export function useFetchAll<T extends Song | Chart | Score>(baseURL: MaybeRefOrG
   const error = ref<string | null>(null);
     
   const fetchPages = async (baseURL: MaybeRefOrGetter<string>) => {
-    // need to do this inside fetchPages + outside try/catch so watchEffect picks up reactive params
+    // need to do this inside fetchPages so watchEffect picks up reactive params
     const config = { ...DEFAULT_FETCH_ALL_OPTIONS, ...options };
     const shouldUseTimeout = toValue(config.useCacheTimeout);
     
-    isLoading.value = true;
     error.value = null;
     items.value = [];
     let skipCount = 0;
@@ -44,6 +43,8 @@ export function useFetchAll<T extends Song | Chart | Score>(baseURL: MaybeRefOrG
       }
       
       if (config.useCache) console.log("Fetching fresh data for:", dbKey);
+      isLoading.value = true;
+      
       const baseURLValue = toValue(baseURL);
       const baseURLNoOptions = baseURLValue.split("?")[0];
       const baseOptions = JSON.parse(new URL(baseURLValue).searchParams.get("q") || "{}");
