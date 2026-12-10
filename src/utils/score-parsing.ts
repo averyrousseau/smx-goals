@@ -1,5 +1,8 @@
 import type { ClearType, Goal, Score, StarCount } from "./types";
 
+export const SORTED_DIFS = ["basic", "easy", "easy+", "hard", "hard+", "wild", "dual", "dual+", "full", "full+"];
+export const SORTED_CLEAR_TYPES: ClearType[] = ["fail", "clear", "fc", "pfc", "apc"];
+
 export function getClearType(score: Score): ClearType {
   if (score.score === 100000) {
     return "apc";
@@ -40,9 +43,8 @@ export function isGoalMet(goal: Goal, score: Score) {
   } else if (goal.primary === "score") {
     return score.score >= goal.secondary;
   } else if (goal.primary === "cleartype") {
-    const orderedTypes: ClearType[] = ["fail", "clear", "fc", "pfc", "apc"];
     const scoreClearType = getClearType(score);
-    return orderedTypes.indexOf(scoreClearType) >= orderedTypes.indexOf(goal.secondary);
+    return SORTED_CLEAR_TYPES.indexOf(scoreClearType) >= SORTED_CLEAR_TYPES.indexOf(goal.secondary);
   }
   
   return false;

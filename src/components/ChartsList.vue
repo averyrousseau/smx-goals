@@ -3,13 +3,13 @@ import type { Chart } from '@/utils/types';
 import ChartDisplay from './ChartDisplay.vue';
 import { computed, ref } from 'vue';
 import RadioButton from './RadioButton.vue';
+import { SORTED_DIFS } from '@/utils/score-parsing.ts';
 
 const props = defineProps<{
   charts: Chart[],
   buttons?: boolean
 }>();
 
-const SORTED_DIFS = ["basic", "easy", "easy+", "hard", "hard+", "wild", "dual", "dual+", "full", "full+"];
 const sortedCharts = computed(() => [...props.charts].sort((a, b) => SORTED_DIFS.indexOf(a.difficulty_display) - SORTED_DIFS.indexOf(b.difficulty_display)));
 
 const selectedChart = defineModel({ default: "basic" });

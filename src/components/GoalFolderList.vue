@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useGoals } from '@/utils/goals';
+import { sortGoals, useGoals } from '@/utils/goals';
 import GoalDisplay from './GoalDisplay.vue';
 import type { Folder } from '@/utils/types.ts';
 import FolderHeader from './FolderHeader.vue';
@@ -12,11 +12,13 @@ const props = defineProps<{
 }>();
 
 const goals = useGoals();
-const goalsInFolder = computed(() => goals.value?.filter(g => g.folderID === props.folder.id));
+const goalsInFolder = computed(() => goals.value?.filter(g => g.folderID === props.folder.id) || []);
 
 const chartIDs = computed(() => goalsInFolder.value?.map(g => g.chartID) || []);
 const { useFetchScores } = useAPI();
 const { scores, refetchScores, areScoresLoading } = useFetchScores(chartIDs);
+
+const sortedGoals = computed(() => sortGoals(goalsInFolder, scores));
 
 function getScore(chartID: number) {
   return scores.value.find(s => s.song_chart_id === chartID);
@@ -34,9 +36,9 @@ const listName = computed(() => ({
 
 <template>
   <!-- don't show header if it's ungrouped goals but there aren't any -->
-  <FolderHeader v-if="folder.id !== -1 || (goalsInFolder && goalsInFolder.length > 0)" :folder />
+  <FolderHeader v-if="folder.id !== -1 || (sortedGoals.value && sortedGoals.value.length > 0)" :folder />
   <TransitionGroup :name="listName">
-    <GoalDisplay :loading="areScoresLoading" v-for="goal in goalsInFolder" :goal :score="getScore(goal.chartID)" :key="goal.id" />
+    <GoalDisplay :loading="areScoresLoading" v-for="goal in sortedGoals.value" :goal :score="getScore(goal.chartID)" :key="goal.id" />
   </TransitionGroup>
 </template>
 

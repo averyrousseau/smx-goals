@@ -2,11 +2,15 @@ import { db } from "@/db";
 import { useObservable } from "@vueuse/rxjs";
 import { liveQuery } from "dexie";
 import { from } from "rxjs";
-import type { Chart, Folder, Goal, Song } from "./types";
+import type { Chart, Folder, Goal, PrimaryGoalType, Score, Song } from "./types";
 import { alertController, modalController } from "@ionic/vue";
 import AddOrEditGoalModal from "@/components/AddOrEditGoalModal.vue";
 import { showToast } from "./general-utils";
 import router from "@/router";
+import { computed, type Ref } from "vue";
+import { useOption } from "./useOption";
+import useAPI from "./useAPI";
+import { SORTED_CLEAR_TYPES, SORTED_DIFS } from "./score-parsing";
 
 export function useGoals() {
   return useObservable<(Goal & { id: number })[]>(
@@ -54,6 +58,81 @@ export async function showAddOrEditGoalModal(song: Song, charts: Chart[], existi
 
 export function deleteGoal(goalID: number) {
   db.goals.delete(goalID);
+}
+
+const SORTED_GOAL_TYPES: PrimaryGoalType[] = ["stars", "score", "cleartype"];
+
+export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
+  const goalSortOrder = useOption("goalSortOrder");
+  
+  const { charts, songs } = useAPI();
+  const chartIDsInGoals = computed(() => goals.value.map(g => g.chartID));
+  const chartsInGoals = computed(() => charts.value.filter(c => chartIDsInGoals.value.includes(c.id)));
+  const songsInGoals = computed(() => chartsInGoals.value.map(c => songs.value.find(s => s.id === c.song_id)));
+  
+  const getChartFromGoal = (goal: Goal) => {
+    return chartsInGoals.value.find(c => c.id === goal.chartID);
+  };
+  
+  const getSongFromGoal = (goal: Goal) => {
+    const chart = getChartFromGoal(goal);
+    return songsInGoals.value.find(s => s?.id === chart?.song_id);
+  };
+  
+  const getScoreFromGoal = (goal: Goal) => {
+    return scores.value.find(s => s.song_chart_id === goal.chartID);
+  };
+  
+  return computed(() => {
+    if (goalSortOrder.value === "default") {
+      return goals.value; // don't change order
+    }
+    
+    if (goalSortOrder.value === "name") {
+      return [...goals.value].sort((a, b) => {
+        const [songA, songB] = [getSongFromGoal(a), getSongFromGoal(b)];
+        if (!songA || !songB) return 0;
+        return songA.title.localeCompare(songB.title);
+      });
+    } else if (goalSortOrder.value === "diffmode") {
+      return [...goals.value].sort((a, b) => {
+        const [chartA, chartB] = [getChartFromGoal(a), getChartFromGoal(b)];
+        if (!chartA || !chartB) return 0;
+        if (chartA.difficulty_display === chartB.difficulty_display) {
+          return chartA.difficulty - chartB.difficulty;
+        } else {
+          return SORTED_DIFS.indexOf(chartA.difficulty_display) - SORTED_DIFS.indexOf(chartB.difficulty_display);
+        }
+      });
+    } else if (goalSortOrder.value === "difflevel") {
+      return [...goals.value].sort((a, b) => {
+        const [chartA, chartB] = [getChartFromGoal(a), getChartFromGoal(b)];
+        if (!chartA || !chartB) return 0;
+        if (chartA.difficulty === chartB.difficulty) {
+          return SORTED_DIFS.indexOf(chartA.difficulty_display) - SORTED_DIFS.indexOf(chartB.difficulty_display);
+        } else {
+          return chartA.difficulty - chartB.difficulty;
+        }
+      });
+    } else if (goalSortOrder.value === "goaltype") {
+      return [...goals.value].sort((a, b) => {
+        if (a.primary === b.primary) {
+          return (a.primary === "cleartype" && b.primary === "cleartype") ?
+            SORTED_CLEAR_TYPES.indexOf(a.secondary) - SORTED_CLEAR_TYPES.indexOf(b.secondary) :
+            (a.secondary as number) - (b.secondary as number);
+        } else {
+          return SORTED_GOAL_TYPES.indexOf(a.primary) - SORTED_GOAL_TYPES.indexOf(b.primary);
+        }
+      });
+    } else if (goalSortOrder.value === "bestscore") {
+      return [...goals.value].sort((a, b) => {
+        const [scoreA, scoreB] = [getScoreFromGoal(a), getScoreFromGoal(b)];
+        return (scoreA?.score || 0) - (scoreB?.score || 0);
+      });
+    } else {
+      return goals.value;
+    }
+  });
 }
 
 export function useFolders() {
