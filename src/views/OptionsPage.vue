@@ -89,7 +89,7 @@ const folders = useFolders();
         <IonItem>
           <IonToggle
             v-model="requireClearForStarGoals"
-            helperText="If unchecked, e.g. a 2-star lifebar fail counts as clearing a 1-star goal."
+            helperText="If unchecked, e.g. a 2-star lifebar fail counts as clearing a 1 or 2-star goal."
           >Require clear for star goals</IonToggle>
         </IonItem>
         
