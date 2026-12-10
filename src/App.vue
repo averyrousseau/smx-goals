@@ -7,7 +7,6 @@ import { useOption } from "./utils/useOption";
 /**
  * TODO/notes:
  * - make PBs on goal list and add/edit modal link to scores.smx.com page when clicked
- * - navigating home after goal add seems to have broken at some point
  * - make primary color a little brighter for better contrast on alert buttons
  * - see if you can make various forms actually submit when hitting the submit key on mobile, or at least clue the browser to make it close the keyboard lol
  * - don't forget to test iOS mode and other browsers
