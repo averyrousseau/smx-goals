@@ -4,16 +4,16 @@ export const SORTED_DIFS = ["basic", "easy", "easy+", "hard", "hard+", "wild", "
 export const SORTED_CLEAR_TYPES: ClearType[] = ["fail", "clear", "fc", "pfc", "apc"];
 
 export function getClearType(score: Score): ClearType {
-  if (score.score === 100000) {
+  if (!score.cleared) {
+    return "fail"; // can technically have a FC that's also a lifebar fail, so check that first
+  } else if (score.score === 100000) {
     return "apc";
   } else if (score.full_combo && score.early === 0 && score.late === 0) {
     return "pfc";
   } else if (score.full_combo) {
     return "fc";
-  } else if (score.cleared) {
-    return "clear";
   } else {
-    return "fail";
+    return "clear";
   }
 }
 
