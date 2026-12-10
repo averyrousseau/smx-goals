@@ -8,7 +8,8 @@ const DEFAULT_OPTION_VALUES: Required<Options> = {
   goalSortDirection: "asc",
   folderSortOrder: "default",
   folderSortDirection: "asc",
-  autoUpdateSongData: true
+  autoUpdateSongData: true,
+  requireClearForStarGoals: true
 };
 
 export function useOption<T extends keyof Options>(key: T) {

@@ -36,10 +36,10 @@ export function getStarCount(score: Score): StarCount {
   }
 }
 
-export function isGoalMet(goal: Goal, score: Score) {
+export function isGoalMet(goal: Goal, score: Score, requireClearForStarGoals: boolean) {
   if (goal.primary === "stars") {
     const scoreStars = getStarCount(score);
-    return scoreStars >= goal.secondary;
+    return scoreStars >= goal.secondary && (score.cleared || !requireClearForStarGoals);
   } else if (goal.primary === "score") {
     return score.score >= goal.secondary;
   } else if (goal.primary === "cleartype") {

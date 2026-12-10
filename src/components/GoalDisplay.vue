@@ -10,6 +10,7 @@ import { computed } from 'vue';
 import { deleteGoal, showAddOrEditGoalModal } from '@/utils/goals.ts';
 import { isGoalMet } from '@/utils/score-parsing.ts';
 import { document } from "ionicons/icons";
+import { useOption } from '@/utils/useOption.ts';
 
 const props = defineProps<{
   goal: Goal,
@@ -23,7 +24,9 @@ const { charts, songs } = useAPI();
 const chart = computed(() => charts.value.find(c => c.id === props.goal.chartID));
 const song = computed(() => songs.value.find(s => s.id === chart.value?.song_id));
 
-const isCompleted = computed(() => props.score && isGoalMet(props.goal, props.score));
+const requireClearForStarGoals = useOption("requireClearForStarGoals");
+
+const isCompleted = computed(() => props.score && isGoalMet(props.goal, props.score, requireClearForStarGoals.value));
 const popupHeader = computed(() => {
   const diffDisplay = chart.value?.difficulty_display;
   return `${song.value?.title} | ${diffDisplay?.charAt(0).toUpperCase()}${diffDisplay?.slice(1)} ${chart.value?.difficulty}`;

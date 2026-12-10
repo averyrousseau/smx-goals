@@ -6,9 +6,10 @@ import { useOption } from "./utils/useOption";
 
 /**
  * TODO/notes:
- * - in options menu:
- *   - whether star goals should always require passing or strictly check star count regardless of pass/fail (and make the default the former, currently does the latter)
- *   - same as above but for clear type goals (it's technically possible to fail and FC a song at the same time: https://scores.stepmaniax.com/5130414)
+ * - add folder collapse/expand to action sheet when clicking on folder name
+ * - make PBs on goal list and add/edit modal link to scores.smx.com page when clicked
+ * - navigating home after goal add seems to have broken at some point
+ * - make primary color a little brighter for better contrast on alert buttons
  * - see if you can make various forms actually submit when hitting the submit key on mobile, or at least clue the browser to make it close the keyboard lol
  * - don't forget to test iOS mode and other browsers
  * - can you make the device title bar show as dark/transparent, maybe...? probably takes a Capacitor integration but maybe there's a meta tag for it?

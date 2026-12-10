@@ -145,5 +145,6 @@ export interface Options {
   goalSortDirection?: "asc" | "desc",
   folderSortOrder?: "default" | "name",
   folderSortDirection?: "asc" | "desc",
-  autoUpdateSongData?: boolean
+  autoUpdateSongData?: boolean,
+  requireClearForStarGoals?: boolean
 }

@@ -14,6 +14,7 @@ const goalSortDirection = useOption("goalSortDirection");
 const folderSortOrder = useOption("folderSortOrder");
 const folderSortDirection = useOption("folderSortDirection");
 const autoUpdateSongData = useOption("autoUpdateSongData");
+const requireClearForStarGoals = useOption("requireClearForStarGoals");
 
 watch(username, (newUsername, oldUsername) => { 
   if (newUsername === "") {
@@ -83,6 +84,13 @@ const folders = useFolders();
             <IonSelectOption value="asc">Ascending</IonSelectOption>
             <IonSelectOption value="desc">Descending</IonSelectOption>
           </IonSelect>
+        </IonItem>
+        
+        <IonItem>
+          <IonToggle
+            v-model="requireClearForStarGoals"
+            helperText="If unchecked, e.g. a 2-star lifebar fail counts as clearing a 1-star goal."
+          >Require clear for star goals</IonToggle>
         </IonItem>
         
         <IonItem>
