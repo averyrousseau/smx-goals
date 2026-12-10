@@ -25,7 +25,7 @@ watch(username, (newUsername, oldUsername) => {
   }
 });
 
-const { refetchSongs, refetchCharts } = useAPI();
+const { refetchSongs, refetchCharts, isSongDataLoading } = useAPI();
 function refetchSongData() {
   refetchSongs();
   refetchCharts();
@@ -92,13 +92,12 @@ const folders = useFolders();
           </IonSelect>
         </IonItem>
         
-        <!-- TODO: disable while songs/charts are loading? -->
         <IonItem>
-          <IonToggle v-model="autoUpdateSongData">Auto-update song data</IonToggle>
+          <IonToggle :disabled="isSongDataLoading" v-model="autoUpdateSongData">Auto-update song data</IonToggle>
         </IonItem>
         
         <IonItem>
-          <IonButton slot="end" @click="refetchSongData">Manually refresh song data</IonButton>
+          <IonButton slot="end" :disabled="isSongDataLoading" @click="refetchSongData">Manually refresh song data</IonButton>
         </IonItem>
         
         <IonItem>
