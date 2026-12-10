@@ -142,7 +142,9 @@ export interface Options {
   username?: string,
   goalAnimationIntensity?: "high" | "med" | "off",
   goalSortOrder?: "default" | "name" | "diffmode" | "difflevel" | "goaltype" | "bestscore",
-  goalSortDirection?: "asc" | "desc"
+  goalSortDirection?: "asc" | "desc",
+  folderSortOrder?: "default" | "name",
+  folderSortDirection?: "asc" | "desc"
 }
 
 export interface OptionsList {

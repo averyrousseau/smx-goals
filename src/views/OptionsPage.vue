@@ -9,6 +9,8 @@ const username = useOption("username");
 const goalAnimationIntensity = useOption("goalAnimationIntensity");
 const goalSortOrder = useOption("goalSortOrder");
 const goalSortDirection = useOption("goalSortDirection");
+const folderSortOrder = useOption("folderSortOrder");
+const folderSortDirection = useOption("folderSortDirection");
 
 const { refetchSongs, refetchCharts } = useAPI();
 function refetchSongData() {
@@ -58,6 +60,20 @@ watch(username, (newUsername, oldUsername) => {
         
         <IonItem>
           <IonSelect label="Goal sort direction" v-model="goalSortDirection" interface="action-sheet">
+            <IonSelectOption value="asc">Ascending</IonSelectOption>
+            <IonSelectOption value="desc">Descending</IonSelectOption>
+          </IonSelect>
+        </IonItem>
+        
+        <IonItem>
+          <IonSelect label="Folder sort order" v-model="folderSortOrder" interface="action-sheet">
+            <IonSelectOption value="default">Default</IonSelectOption>
+            <IonSelectOption value="name">Alphabetical</IonSelectOption>
+          </IonSelect>
+        </IonItem>
+        
+        <IonItem>
+          <IonSelect label="Folder sort direction" v-model="folderSortDirection" interface="action-sheet">
             <IonSelectOption value="asc">Ascending</IonSelectOption>
             <IonSelectOption value="desc">Descending</IonSelectOption>
           </IonSelect>

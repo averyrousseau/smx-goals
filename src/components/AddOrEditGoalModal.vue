@@ -10,7 +10,7 @@ import RadioButton from './RadioButton.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
 import { showToast } from '@/utils/general-utils.ts';
-import { addNewFolder, useFolders } from '@/utils/goals.ts';
+import { addNewFolder, useSortedFolders } from '@/utils/goals.ts';
 import { add, close } from "ionicons/icons";
 
 const props = defineProps<{
@@ -33,8 +33,7 @@ const selectedScore = ref((props.existingGoal && props.existingGoal.primary === 
 const selectedClearType = ref<ClearType>((props.existingGoal && props.existingGoal.primary === "cleartype" && props.existingGoal.secondary) || "clear");
 const enteredNotes = ref((props.existingGoal && props.existingGoal.notes) || "");
   
-const folders = useFolders();
-const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name)));
+const sortedFolders = useSortedFolders();
 const selectedFolder = ref(props.existingGoal?.folderID ?? -1);
 const selectedFolderName = ref("");
 const newFolderMode = ref(false);

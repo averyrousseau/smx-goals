@@ -4,7 +4,9 @@ import { useLocalStorage } from "@vueuse/core";
 const DEFAULT_OPTION_VALUES: Partial<Options> = {
   goalAnimationIntensity: "high",
   goalSortOrder: "default",
-  goalSortDirection: "asc"
+  goalSortDirection: "asc",
+  folderSortOrder: "default",
+  folderSortDirection: "asc"
 };
 
 export function useOption<T extends keyof Options>(key: T) {

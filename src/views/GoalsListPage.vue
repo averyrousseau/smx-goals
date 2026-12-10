@@ -2,14 +2,12 @@
 import GoalFolderList from "@/components/GoalFolderList.vue";
 import RefreshScoresButton from "@/components/RefreshScoresButton.vue";
 import SongDataLoadingMessage from "@/components/SongDataLoadingMessage.vue";
-import { useFolders } from "@/utils/goals";
+import { useSortedFolders } from "@/utils/goals";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonListHeader, IonLabel, IonButton, IonButtons, IonIcon, IonFab, IonFabButton, IonNote } from "@ionic/vue";
 import { add, settingsOutline } from "ionicons/icons";
 import { computed, useTemplateRef } from "vue";
 
-const folders = useFolders();
-const sortedFolders = computed(() => [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name)));
-
+const sortedFolders = useSortedFolders();
 const groupedGoalFolders = useTemplateRef("grouped-goal-folder");
 const ungroupedGoalFolder = useTemplateRef("ungrouped-goal-folder");
 

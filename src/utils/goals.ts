@@ -148,6 +148,16 @@ export function useFolders() {
   );
 }
 
+export function useSortedFolders() {
+  const folders = useFolders();
+  const folderSortOrder = useOption("folderSortOrder");
+  const folderSortDirection = useOption("folderSortDirection");
+  return computed(() => {
+    const result = folderSortOrder.value === "default" ? [...folders.value || []] : [...folders.value || []].sort((a, b) => a.name.localeCompare(b.name));
+    return folderSortDirection.value === "asc" ? result : result.reverse();
+  });
+}
+
 export async function addNewFolder(name: string) {
   const id = await db.folders.add({ name });
   return id;
