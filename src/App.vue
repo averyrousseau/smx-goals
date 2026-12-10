@@ -6,7 +6,6 @@ import { useOption } from "./utils/useOption";
 
 /**
  * TODO/notes:
- * - optional: JSON export/import of goals
  * - in options menu:
  *   - whether to navigate home after adding a goal or remain on new goal page
  *   - whether star goals should always require passing or strictly check star count regardless of pass/fail (and make the default the former, currently does the latter)

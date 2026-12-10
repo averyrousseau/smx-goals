@@ -204,3 +204,73 @@ export async function deleteFolderAndMaybeGoals(folderID: number) {
     db.goals.where({ folderID }).modify({ folderID: -1 });
   }
 }
+
+export async function showBackupAlert() {
+  const goals = useGoals();
+  const folders = useFolders();
+  
+  const data = {
+    goals: goals.value,
+    folders: folders.value
+  };
+  
+  const alert = await alertController.create({
+    header: "Goals backup",
+    message: "Copy the JSON below.",
+    inputs: [
+      {
+        type: "textarea",
+        value: JSON.stringify(data),
+        attributes: {
+          readonly: true
+        }
+      }
+    ],
+    buttons: ["OK"]
+  });
+  
+  alert.present();
+}
+
+export async function showRestoreAlert() {
+  const alert = await alertController.create({
+    header: "Goals restore",
+    message: "Paste the JSON copied from the backup option. WARNING: This will overwrite your current goals/folders and cannot be undone.",
+    inputs: [
+      {
+        type: "textarea",
+        name: "json"
+      }
+    ],
+    buttons: [
+      {
+        text: "Cancel",
+        role: "cancel"
+      },
+      {
+        text: "Submit",
+        role: "destructive"
+      }
+    ]
+  });
+  
+  alert.present();
+  const { data, role } = await alert.onDidDismiss();
+  
+  if (role === "destructive") {
+    try {
+      const { goals, folders } = JSON.parse(data.values?.json);
+      await db.transaction("rw", db.goals, db.folders, async () => {
+        await db.goals.clear();
+        await db.goals.bulkAdd(goals);
+        await db.folders.clear();
+        await db.folders.bulkAdd(folders);
+      });
+      
+      showToast("Goals restored");
+    } catch(e) {
+      console.log(e);
+      showToast("Invalid JSON submitted");
+    }
+  }
+}
