@@ -64,6 +64,7 @@ const SORTED_GOAL_TYPES: PrimaryGoalType[] = ["stars", "score", "cleartype"];
 
 export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
   const goalSortOrder = useOption("goalSortOrder");
+  const goalSortDirection = useOption("goalSortDirection");
   
   const { charts, songs } = useAPI();
   const chartIDsInGoals = computed(() => goals.value.map(g => g.chartID));
@@ -84,18 +85,20 @@ export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
   };
   
   return computed(() => {
+    let result = goals.value;
+    
     if (goalSortOrder.value === "default") {
-      return goals.value; // don't change order
+      return result; // don't change order
     }
     
     if (goalSortOrder.value === "name") {
-      return [...goals.value].sort((a, b) => {
+      result = [...goals.value].sort((a, b) => {
         const [songA, songB] = [getSongFromGoal(a), getSongFromGoal(b)];
         if (!songA || !songB) return 0;
         return songA.title.localeCompare(songB.title);
       });
     } else if (goalSortOrder.value === "diffmode") {
-      return [...goals.value].sort((a, b) => {
+      result = [...goals.value].sort((a, b) => {
         const [chartA, chartB] = [getChartFromGoal(a), getChartFromGoal(b)];
         if (!chartA || !chartB) return 0;
         if (chartA.difficulty_display === chartB.difficulty_display) {
@@ -105,7 +108,7 @@ export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
         }
       });
     } else if (goalSortOrder.value === "difflevel") {
-      return [...goals.value].sort((a, b) => {
+      result = [...goals.value].sort((a, b) => {
         const [chartA, chartB] = [getChartFromGoal(a), getChartFromGoal(b)];
         if (!chartA || !chartB) return 0;
         if (chartA.difficulty === chartB.difficulty) {
@@ -115,7 +118,7 @@ export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
         }
       });
     } else if (goalSortOrder.value === "goaltype") {
-      return [...goals.value].sort((a, b) => {
+      result = [...goals.value].sort((a, b) => {
         if (a.primary === b.primary) {
           return (a.primary === "cleartype" && b.primary === "cleartype") ?
             SORTED_CLEAR_TYPES.indexOf(a.secondary) - SORTED_CLEAR_TYPES.indexOf(b.secondary) :
@@ -125,12 +128,16 @@ export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
         }
       });
     } else if (goalSortOrder.value === "bestscore") {
-      return [...goals.value].sort((a, b) => {
+      result = [...goals.value].sort((a, b) => {
         const [scoreA, scoreB] = [getScoreFromGoal(a), getScoreFromGoal(b)];
         return (scoreA?.score || 0) - (scoreB?.score || 0);
       });
+    }
+    
+    if (goalSortDirection.value === "asc") {
+      return result;
     } else {
-      return goals.value;
+      return result.reverse();
     }
   });
 }

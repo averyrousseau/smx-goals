@@ -8,6 +8,7 @@ import { watch } from 'vue';
 const username = useOption("username");
 const goalAnimationIntensity = useOption("goalAnimationIntensity");
 const goalSortOrder = useOption("goalSortOrder");
+const goalSortDirection = useOption("goalSortDirection");
 
 const { refetchSongs, refetchCharts } = useAPI();
 function refetchSongData() {
@@ -52,6 +53,13 @@ watch(username, (newUsername, oldUsername) => {
             <IonSelectOption value="difflevel">Difficulty level</IonSelectOption>
             <IonSelectOption value="goaltype">Goal type</IonSelectOption>
             <IonSelectOption value="bestscore">Your best score</IonSelectOption>
+          </IonSelect>
+        </IonItem>
+        
+        <IonItem>
+          <IonSelect label="Goal sort direction" v-model="goalSortDirection" interface="action-sheet">
+            <IonSelectOption value="asc">Ascending</IonSelectOption>
+            <IonSelectOption value="desc">Descending</IonSelectOption>
           </IonSelect>
         </IonItem>
         
