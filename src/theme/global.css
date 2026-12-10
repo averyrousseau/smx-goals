@@ -7,12 +7,12 @@
 :root,
 :root.md,
 :root.ios {
-  --ion-color-primary: #524aa5;
-  --ion-color-primary-rgb: 82,74,165;
+  --ion-color-primary: #7068c2;
+  --ion-color-primary-rgb: 112,104,194;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255,255,255;
-  --ion-color-primary-shade: #484191;
-  --ion-color-primary-tint: #635cae;
+  --ion-color-primary-shade: #635cab;
+  --ion-color-primary-tint: #7e77c8;
   
   --ion-background-color: #0f1219;
   --ion-background-color-rgb: 15, 18, 25;
