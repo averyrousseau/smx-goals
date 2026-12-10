@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { showToast } from '@/utils/general-utils';
-import { showBackupAlert, showRestoreAlert } from '@/utils/goals';
+import { showBackupAlert, showRestoreAlert, useFolders, useGoals } from '@/utils/goals';
 import useAPI from '@/utils/useAPI';
 import { useOption } from '@/utils/useOption';
 import { IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonInput, IonItem, IonList, IonSelect, IonSelectOption, IonButton } from '@ionic/vue';
@@ -29,6 +29,9 @@ function refetchSongData() {
   refetchSongs();
   refetchCharts();
 }
+
+const goals = useGoals();
+const folders = useFolders();
 </script>
 
 <template>
@@ -93,7 +96,7 @@ function refetchSongData() {
         </IonItem>
         
         <IonItem>
-          <IonButton slot="end" @click="showBackupAlert">Back up goals</IonButton>
+          <IonButton slot="end" @click="() => showBackupAlert(goals || [], folders || [])">Back up goals</IonButton>
           <IonButton slot="end" color="danger" @click="showRestoreAlert">Restore goals</IonButton>
         </IonItem>
       </IonList>

@@ -205,14 +205,8 @@ export async function deleteFolderAndMaybeGoals(folderID: number) {
   }
 }
 
-export async function showBackupAlert() {
-  const goals = useGoals();
-  const folders = useFolders();
-  
-  const data = {
-    goals: goals.value,
-    folders: folders.value
-  };
+export async function showBackupAlert(goals: Goal[], folders: Folder[]) {  
+  const data = { goals, folders };
   
   const alert = await alertController.create({
     header: "Goals backup",
