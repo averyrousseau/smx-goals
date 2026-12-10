@@ -61,9 +61,17 @@ async function showFolderNamePrompt() {
         role: "cancel"
       },
       {
-        text: "Submit"
+        text: "Submit",
+        cssClass: "submit-btn"
       }
     ]
+  });
+  
+  alert.addEventListener("keypress", (e: KeyboardEvent) => {
+    if (e.key === "Enter") {
+      const submitBtn = alert.querySelector<HTMLElement>(".submit-btn");
+      submitBtn?.click();
+    }
   });
   
   alert.present();
