@@ -44,7 +44,7 @@ function handleRefresh() {
           <IonLabel>Goal</IonLabel>
         </IonListHeader>
         <GoalFolderList v-for="folder in sortedFolders" ref="grouped-goal-folder" :folder />
-        <GoalFolderList ref="ungrouped-goal-folder" :folder="{ id: -1, name: '(Ungrouped)' }" />
+        <GoalFolderList ref="ungrouped-goal-folder" :folder="{ id: -1, name: '(Ungrouped)', collapsed: false }" />
       </IonList>
       <IonFab slot="fixed" vertical="bottom" horizontal="end">
         <IonFabButton router-link="/add-goal">

@@ -135,7 +135,8 @@ export type Goal = ScoreGoal | StarsGoal | ClearGoal;
 
 export interface Folder {
   id: number,
-  name: string
+  name: string,
+  collapsed: boolean
 }
 
 export interface Options {

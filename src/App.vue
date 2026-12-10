@@ -6,7 +6,6 @@ import { useOption } from "./utils/useOption";
 
 /**
  * TODO/notes:
- * - add folder collapse/expand to action sheet when clicking on folder name
  * - make PBs on goal list and add/edit modal link to scores.smx.com page when clicked
  * - navigating home after goal add seems to have broken at some point
  * - make primary color a little brighter for better contrast on alert buttons

@@ -37,7 +37,7 @@ const listName = computed(() => ({
 <template>
   <!-- don't show header if it's ungrouped goals but there aren't any -->
   <FolderHeader v-if="folder.id !== -1 || (sortedGoals.value && sortedGoals.value.length > 0)" :folder />
-  <TransitionGroup :name="listName">
+  <TransitionGroup :name="listName" v-if="!props.folder.collapsed">
     <GoalDisplay :loading="areScoresLoading" v-for="goal in sortedGoals.value" :goal :score="getScore(goal.chartID)" :key="goal.id" />
   </TransitionGroup>
 </template>

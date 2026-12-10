@@ -159,12 +159,16 @@ export function useSortedFolders() {
 }
 
 export async function addNewFolder(name: string) {
-  const id = await db.folders.add({ name });
+  const id = await db.folders.add({ name, collapsed: false });
   return id;
 }
 
 export function updateFolderName(folderID: number, newName: string) {
   db.folders.update(folderID, { name: newName });
+}
+
+export function updateFolderState(folderID: number, newState: boolean) {
+  db.folders.update(folderID, { collapsed: newState });
 }
 
 export async function deleteFolderAndMaybeGoals(folderID: number) {

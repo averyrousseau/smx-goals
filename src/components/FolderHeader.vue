@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { Folder } from '@/utils/types';
-import { folderOutline } from "ionicons/icons";
+import { folderOutline, folderOpenOutline } from "ionicons/icons";
 import { IonListHeader, IonLabel, IonIcon, actionSheetController, alertController } from '@ionic/vue';
-import { deleteFolderAndMaybeGoals, updateFolderName } from '@/utils/goals';
+import { deleteFolderAndMaybeGoals, updateFolderName, updateFolderState } from '@/utils/goals';
 
 const props = defineProps<{
   folder: Folder
@@ -22,6 +22,10 @@ async function showActionSheet() {
         data: { action: "edit name" }
       },
       {
+        text: props.folder.collapsed ? "Expand" : "Collapse",
+        data: { action: "toggle collapse" }
+      },
+      {
         text: "Cancel",
         role: "cancel",
         data: { action: "cancel" }
@@ -36,6 +40,8 @@ async function showActionSheet() {
     deleteFolderAndMaybeGoals(props.folder.id);
   } else if (data?.action === "edit name") {
     showFolderNamePrompt();
+  } else if (data?.action === "toggle collapse") {
+    updateFolderState(props.folder.id, !props.folder.collapsed);
   }
 }
 
@@ -74,8 +80,9 @@ async function showFolderNamePrompt() {
   </IonListHeader>
   <IonListHeader v-else @click="showActionSheet">
     <IonLabel>
-      <IonIcon :icon="folderOutline" />
+      <IonIcon :icon="folder.collapsed ? folderOutline : folderOpenOutline" />
       {{ folder.name }}
+      <template v-if="folder.collapsed"> ...</template>
     </IonLabel>
   </IonListHeader>
 </template>
