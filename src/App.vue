@@ -6,14 +6,14 @@ import { useOption } from "./utils/useOption";
 
 /**
  * TODO/notes:
+ * - make PBs on goal list and add/edit modal link to scores.smx.com page when clicked
+ * - make primary color a little brighter for better contrast on alert buttons
  * - see if you can make various forms actually submit when hitting the submit key on mobile, or at least clue the browser to make it close the keyboard lol
  * - don't forget to test iOS mode and other browsers
  * - can you make the device title bar show as dark/transparent, maybe...? probably takes a Capacitor integration but maybe there's a meta tag for it?
  * - can you do something about the HBB? maybe just intercept history backs and direct them to clicks on any ion-back-button present? surely Ionic has docs about this
  * - see if you can make PB score sorting stay in place while scores are loading; can you cache the order or something and show the cache if scores are loading?
- * - at least cap the width on larger screens so it's not totally unusable on a tablet or something lol
  * - update the readme to remove the WIP tag and add any further description/notes when you're done
- * - also run prettier, add more comments, and do other general cleanup
  */
 
 const { isSongDataLoading, songDataError } = useAPI();

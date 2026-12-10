@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { PrimaryGoalType, Score } from '@/utils/types';
-import { IonItem, IonLabel, IonNote } from '@ionic/vue';
+import { IonItem, IonLabel, IonList, IonNote } from '@ionic/vue';
 import StarDisplay from './StarDisplay.vue';
 import { computed } from 'vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
-import LinkToScore from './LinkToScore.vue';
 
 const props = defineProps<{
   score?: Score,
@@ -37,9 +36,7 @@ const scoreTimestamp = computed(() => {
           {{ score.score.toLocaleString("en-US") }}
           <ClearTypeDisplay :score />
         </h1>
-        <p>
-          <LinkToScore :score>{{ scoreTimestamp }}</LinkToScore>
-        </p>
+        <p>{{ scoreTimestamp }}</p>
       </IonLabel>
     </template>
   </IonItem>
