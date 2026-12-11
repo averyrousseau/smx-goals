@@ -29,7 +29,9 @@ import "@ionic/vue/css/palettes/dark.always.css";
 import "./theme/global.css";
 
 const app = createApp(App).use(IonicVue, {
-  focusManagerPriority: ["heading", "content"]
+  focusManagerPriority: ["heading", "content"],
+  hardwareBackButton: true,
+  experimentalCloseWatcher: true
 }).use(router);
 
 router.isReady().then(() => {
