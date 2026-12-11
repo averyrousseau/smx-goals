@@ -36,7 +36,9 @@ export function getStarCount(score: Score): StarCount {
   }
 }
 
-export function isGoalMet(goal: Goal, score: Score, requireClearForStarGoals: boolean) {
+export function isGoalMet(goal: Goal, score: Score | undefined, requireClearForStarGoals: boolean) {
+  if (score === undefined) return false;
+  
   if (goal.primary === "stars") {
     const scoreStars = getStarCount(score);
     return scoreStars >= goal.secondary && (score.cleared || !requireClearForStarGoals);

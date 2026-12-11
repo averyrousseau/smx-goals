@@ -6,7 +6,7 @@ import SongThumbnail from './SongThumbnail.vue';
 import ChartDisplay from './ChartDisplay.vue';
 import StarDisplay from './StarDisplay.vue';
 import ClearTypeDisplay from './ClearTypeDisplay.vue';
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 import { deleteGoal, showAddOrEditGoalModal } from '@/utils/goals.ts';
 import { isGoalMet } from '@/utils/score-parsing.ts';
 import { document } from "ionicons/icons";
@@ -26,7 +26,25 @@ const song = computed(() => songs.value.find(s => s.id === chart.value?.song_id)
 
 const requireClearForStarGoals = useOption("requireClearForStarGoals");
 
-const isCompleted = computed(() => props.score && isGoalMet(props.goal, props.score, requireClearForStarGoals.value));
+// cache the most recent score stored so we can use it to avoid completed state always flashing to false
+let lastKnownScore: Score | undefined;
+watch(() => props.score, (newValue) => {
+  if (newValue !== undefined) {
+    lastKnownScore = props.score;
+  }
+}, { immediate: true });
+
+// we don't want to use the cached score if username has changed since, since it's not even ours
+const username = useOption("username");
+const lastKnownScoreToUse = computed(() => {
+  if (lastKnownScore?.gamer.username.toLowerCase() !== username.value.toLowerCase()) return props.score;
+  return lastKnownScore;
+});
+
+// always mark as incomplete if score is undefined, UNLESS we're loading since then we fall back to cached score
+// otherwise all goals in folder flash to incomplete whenever one is checked off and scores refresh
+const isCompleted = computed(() => (props.loading || props.score) && isGoalMet(props.goal, props.score || lastKnownScoreToUse.value, requireClearForStarGoals.value));
+
 const popupHeader = computed(() => {
   const diffDisplay = chart.value?.difficulty_display;
   return `${song.value?.title} | ${diffDisplay?.charAt(0).toUpperCase()}${diffDisplay?.slice(1)} ${chart.value?.difficulty}`;
