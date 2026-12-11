@@ -26,6 +26,12 @@ ion-app {
   max-width: 750px;
 }
 
+.ion-page {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
 ion-modal {
   --backdrop-opacity: 0.9;
 }
