@@ -18,7 +18,7 @@ const chartIDs = computed(() => goalsInFolder.value?.map(g => g.chartID) || []);
 const { useFetchScores } = useAPI();
 const { scores, refetchScores, areScoresLoading } = useFetchScores(chartIDs);
 
-const sortedGoals = computed(() => sortGoals(goalsInFolder, scores));
+const sortedGoals = computed(() => sortGoals(goalsInFolder));
 
 function getScore(chartID: number) {
   return scores.value.find(s => s.song_chart_id === chartID);

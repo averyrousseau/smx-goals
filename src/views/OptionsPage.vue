@@ -61,7 +61,6 @@ const folders = useFolders();
             <IonSelectOption value="diffmode">Difficulty mode</IonSelectOption>
             <IonSelectOption value="difflevel">Difficulty level</IonSelectOption>
             <IonSelectOption value="goaltype">Goal type</IonSelectOption>
-            <IonSelectOption value="bestscore">Your best score</IonSelectOption>
           </IonSelect>
         </IonItem>
         

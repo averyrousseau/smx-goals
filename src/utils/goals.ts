@@ -62,7 +62,7 @@ export function deleteGoal(goalID: number) {
 
 const SORTED_GOAL_TYPES: PrimaryGoalType[] = ["stars", "score", "cleartype"];
 
-export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
+export function sortGoals(goals: Ref<Goal[]>) {
   const goalSortOrder = useOption("goalSortOrder");
   const goalSortDirection = useOption("goalSortDirection");
   
@@ -78,10 +78,6 @@ export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
   const getSongFromGoal = (goal: Goal) => {
     const chart = getChartFromGoal(goal);
     return songsInGoals.value.find(s => s?.id === chart?.song_id);
-  };
-  
-  const getScoreFromGoal = (goal: Goal) => {
-    return scores.value.find(s => s.song_chart_id === goal.chartID);
   };
   
   return computed(() => {
@@ -122,11 +118,6 @@ export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
         } else {
           return SORTED_GOAL_TYPES.indexOf(a.primary) - SORTED_GOAL_TYPES.indexOf(b.primary);
         }
-      });
-    } else if (goalSortOrder.value === "bestscore") {
-      result = [...goals.value].sort((a, b) => {
-        const [scoreA, scoreB] = [getScoreFromGoal(a), getScoreFromGoal(b)];
-        return (scoreA?.score || 0) - (scoreB?.score || 0);
       });
     }
     

@@ -142,7 +142,7 @@ export interface Folder {
 export interface Options {
   username?: string,
   goalAnimationIntensity?: "high" | "med" | "off",
-  goalSortOrder?: "default" | "name" | "diffmode" | "difflevel" | "goaltype" | "bestscore",
+  goalSortOrder?: "default" | "name" | "diffmode" | "difflevel" | "goaltype",
   goalSortDirection?: "asc" | "desc",
   folderSortOrder?: "default" | "name",
   folderSortDirection?: "asc" | "desc",
