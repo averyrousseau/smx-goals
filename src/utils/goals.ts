@@ -87,10 +87,6 @@ export function sortGoals(goals: Ref<Goal[]>, scores: Ref<Score[]>) {
   return computed(() => {
     let result = goals.value;
     
-    if (goalSortOrder.value === "default") {
-      return result; // don't change order
-    }
-    
     if (goalSortOrder.value === "name") {
       result = [...goals.value].sort((a, b) => {
         const [songA, songB] = [getSongFromGoal(a), getSongFromGoal(b)];
