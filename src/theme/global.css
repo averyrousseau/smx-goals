@@ -21,6 +21,11 @@
   --ion-toolbar-background: #15272b;
 }
 
+ion-app {
+  margin: 0 auto;
+  max-width: 750px;
+}
+
 ion-modal {
   --backdrop-opacity: 0.9;
 }

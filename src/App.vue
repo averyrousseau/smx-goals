@@ -6,9 +6,7 @@ import { useOption } from "./utils/useOption";
 
 /**
  * TODO/notes:
- * - don't forget to test iOS mode and other browsers
- * - at least cap the width on larger screens so it's not totally unusable on a tablet or something lol
- * 
+ * - don't forget to test iOS mode and other browsers 
  * - update the readme to remove the WIP tag and add any further description/notes when you're done
  * - also run prettier, add more comments, and do other general cleanup
  */
