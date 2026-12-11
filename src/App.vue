@@ -26,8 +26,18 @@ onMounted(async () => {
         header: "Enter your SMX username",
         message: "You can change this at any time in the options screen.",
         inputs: [{ name: "username" }],
-        buttons: ["Submit"],
+        buttons: [{
+          text: "Submit",
+          cssClass: "submit-btn"
+        }],
         backdropDismiss: false
+      });
+      
+      alert.addEventListener("keypress", (e: KeyboardEvent) => {
+        if (e.key === "Enter") {
+          const submitBtn = alert.querySelector<HTMLElement>(".submit-btn");
+          submitBtn?.click();
+        }
       });
 
       alert.present();
