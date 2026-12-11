@@ -187,17 +187,17 @@ h2 {
   .song-title, .song-title + p {
     text-decoration: line-through;
   }
+}
+
+.completed-check {
+  transform-origin: left top;
+  z-index: 1;
   
-  .completed-check {
-    transform-origin: center;
-    z-index: 1;
-    
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    
-    height: 80%;
-  }
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  height: 80%;
 }
 </style>

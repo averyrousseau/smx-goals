@@ -56,8 +56,8 @@ const listName = computed(() => ({
 
   100% {
     opacity: 0;
-    transform: scale(0.9);
-    filter: blur(16px);
+    transform: scale(0.85);
+    filter: blur(12px);
   }
 }
 
@@ -76,12 +76,8 @@ const listName = computed(() => ({
     scale: 1;
   }
   
-  40% {
-    scale: 1.8;
-  }
-  
   100% {
-    scale: 2;
+    scale: 1.7;
   }
 }
 
@@ -89,11 +85,11 @@ const listName = computed(() => ({
   animation: vaporize 0.8s ease-out forwards;
 }
 
-.completed.list-calm-leave-to {
-  animation: dissolve 0.6s ease-out forwards;
-}
-
 .completed.list-leave-to :deep(.completed-check) {
   animation: grow 0.8s ease-out forwards;
+}
+
+.completed.list-calm-leave-to {
+  animation: dissolve 0.6s ease-out forwards;
 }
 </style>
